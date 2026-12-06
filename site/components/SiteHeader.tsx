@@ -6,6 +6,7 @@ const links = [
   { href: '/docs/tokens', label: 'Tokens' },
   { href: '/docs/components', label: 'Components' },
   { href: '/docs/portal', label: 'Client portal' },
+  { href: '/docs/portal/prototype', label: 'Prototype' },
   { href: '/docs/formatting', label: 'Formatting' },
 ];
 

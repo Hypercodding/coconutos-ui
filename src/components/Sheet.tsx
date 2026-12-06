@@ -29,7 +29,7 @@ export function Sheet({ open, defaultOpen, onOpenChange, trigger, title, descrip
     <DialogPrimitive.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       {trigger && <DialogPrimitive.Trigger asChild>{trigger}</DialogPrimitive.Trigger>}
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="cos-dialog-overlay cos-portal-layer" />
+        <DialogPrimitive.Overlay className="cos-dialog-overlay cos-dialog-overlay--sheet cos-portal-layer" />
         <DialogPrimitive.Content
           className={cn('cos-sheet cos-portal-layer', `cos-sheet--${side}`, className)}
           style={side === 'end' && width ? { width } : undefined}

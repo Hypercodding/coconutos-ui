@@ -3,6 +3,8 @@
   background: var(--cos-color-bg-overlay);
   animation: cos-fade-in var(--cos-motion-duration) ease-out;
 }
+/* Sheets sit on the drawer layer, so their overlay must sit just under it (not on the dialog layer above it). */
+.cos-dialog-overlay--sheet { z-index: calc(var(--cos-z-drawer) - 1); }
 .cos-dialog {
   position: fixed; z-index: var(--cos-z-dialog);
   top: 50%; left: 50%; transform: translate(-50%, -50%);
