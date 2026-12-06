@@ -268,3 +268,20 @@ body {
 .player__stage { padding: 28px; border-radius: var(--cos-radius-panel); background: var(--cos-color-bg-subtle) radial-gradient(circle, var(--cos-color-border) 1px, transparent 1px) 0 0 / 18px 18px; }
 .player__stage--phone .frame--phone { margin: 0 auto; }
 .player__stage .frame__open { display: none; }
+
+/* Team app docs */
+.player__role { min-width: 230px; }
+.flow__steps--wide .flow__step { width: 360px; }
+.flow__steps--wide .flow__step + .flow__step::before { top: 100px; }
+.flow__thumb--wide { width: 360px; border-radius: 10px; padding: 14px 0 0; background: var(--cos-color-bg-muted); border: 1px solid var(--cos-color-border); box-shadow: var(--cos-shadow-md); overflow: hidden; }
+.flow__thumb--wide .scaled { border-radius: 0; }
+.flow__role { display: inline-block; font-size: 11px; font-weight: 600; color: var(--cos-color-accent-text, #3F6212); background: var(--cos-color-accent-soft); border-radius: 999px; padding: 1px 8px; margin-inline-start: 6px; }
+.board__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.board__meta .flow__role { margin: 0; }
+.board__view { font-size: 12px; color: var(--cos-color-text-muted); }
+.role-table td, .role-table th { font-size: 13px; padding: 6px 8px; text-align: center; border-bottom: 1px solid var(--cos-color-border); }
+.role-table th:first-child, .role-table td:first-child { text-align: start; }
+.role-table { border-collapse: collapse; width: 100%; }
+.role-table .yes { color: var(--cos-color-accent-text, #3F6212); font-weight: 600; }
+.role-table .no { color: var(--cos-color-text-muted); }
+.role-wrap { overflow-x: auto; }
