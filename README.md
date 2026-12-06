@@ -225,6 +225,9 @@ docs/           TOKENS, COMPONENTS, PORTAL, DECISIONS, CONTRIBUTING, RELEASING
 
 ## Docs
 
+The docs website lives in [`site/`](site/README.md): `pnpm --dir site dev` opens it on port 3100 with live examples of every component.
+
+
 - [docs/TOKENS.md](docs/TOKENS.md): every colour, size, radius, shadow, type style and how to use them
 - [docs/COMPONENTS.md](docs/COMPONENTS.md): every component, its props and when to use it
 - [docs/PORTAL.md](docs/PORTAL.md): portal layout, every screen as a recipe, permissions, states

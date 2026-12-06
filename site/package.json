@@ -1,0 +1,27 @@
+{
+  "name": "coconutos-ui-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "props": "node scripts/extract-props.mjs",
+    "prebuild": "pnpm --dir .. build && pnpm props",
+    "predev": "pnpm --dir .. build && pnpm props",
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "start": "next start -p 3100"
+  },
+  "dependencies": {
+    "@coconutos/ui": "workspace:*",
+    "lucide-react": "^1.88.0",
+    "marked": "^16.0.0",
+    "next": "^15.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "6.0.3"
+  }
+}
