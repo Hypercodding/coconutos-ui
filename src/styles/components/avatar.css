@@ -1,0 +1,26 @@
+.cos-avatar {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  font-family: var(--cos-font-sans); font-weight: 700; line-height: 1;
+  user-select: none;
+}
+.cos-avatar--person { border-radius: 999px; }
+.cos-avatar--company { border-radius: 10px; }
+.cos-avatar--green { background: var(--cos-color-accent-soft); color: var(--cos-color-accent); }
+.cos-avatar--amber { background: var(--cos-color-warning-soft); color: var(--cos-color-warning); }
+.cos-avatar--blue { background: var(--cos-color-info-soft); color: var(--cos-color-info); }
+.cos-avatar--neutral { background: var(--cos-color-bg-muted); color: var(--cos-color-text-secondary); }
+.cos-avatar--company.cos-avatar--neutral { color: var(--cos-color-text); }
+.cos-avatar--ink { background: var(--cos-color-bg-inverse); color: #fff; font-weight: 600; }
+.cos-avatar__img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.cos-avatar__online {
+  position: absolute; right: -1px; bottom: -1px;
+  width: 12px; height: 12px; border-radius: 999px;
+  background: var(--cos-color-accent); border: 2px solid #fff;
+}
+.cos-avatar--unassigned { border: 1.5px dashed var(--cos-color-border-strong); border-radius: 999px; color: var(--cos-color-text-muted); }
+.cos-avatar--unassigned svg { width: 14px; height: 14px; }
+
+.cos-avatar-stack { display: inline-flex; align-items: center; }
+.cos-avatar-stack > .cos-avatar { border: 2px solid #fff; box-sizing: content-box; }
+.cos-avatar-stack > .cos-avatar + .cos-avatar { margin-inline-start: -8px; }

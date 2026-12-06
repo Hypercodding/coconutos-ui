@@ -1,0 +1,45 @@
+/* Bottom-left (bottom-start in RTL), 24 px from the edge, 360–440 px wide, up to 3 stacked. */
+.cos-toaster {
+  position: fixed; inset-inline-start: 24px; bottom: 24px; z-index: var(--cos-z-toast);
+  display: flex; flex-direction: column; gap: 8px;
+  width: min(420px, calc(100vw - 32px));
+  margin: 0; padding: 0; list-style: none;
+  pointer-events: none;
+}
+@media (max-width: 480px) {
+  .cos-toaster { inset-inline-start: 16px; bottom: 16px; }
+}
+.cos-toast {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 12px;
+  min-width: min(360px, 100%);
+  padding: 12px 14px; border-radius: var(--cos-radius-toast);
+  background: var(--cos-color-toast-bg); color: var(--cos-color-toast-text);
+  font: 400 14px/20px var(--cos-font-sans);
+  box-shadow: var(--cos-shadow-md);
+  pointer-events: auto;
+  animation: cos-pop-in var(--cos-motion-duration) var(--cos-motion-ease-out);
+}
+.cos-toast--error { align-items: flex-start; }
+.cos-toast__text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.cos-toast__detail, .cos-toast__count { font-size: 12px; color: var(--cos-color-toast-muted); }
+.cos-toast__icon { flex: none; width: 18px; height: 18px; stroke-width: 2.5; }
+.cos-toast__icon--success { color: var(--cos-color-toast-action); }
+.cos-toast__icon--error { color: var(--cos-color-toast-error); margin-top: 1px; }
+.cos-toast__spinner {
+  flex: none; width: 14px; height: 14px; border-radius: 999px;
+  border: 2px solid var(--cos-color-text-muted); border-top-color: #fff;
+  animation: cos-spin 0.8s linear infinite;
+}
+.cos-toast__action {
+  flex: none; height: 32px; padding: 0 6px; border: 0; border-radius: 6px; background: transparent;
+  color: var(--cos-color-toast-action); font: 600 14px/1 var(--cos-font-sans); cursor: pointer;
+}
+.cos-toast__close {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--cos-color-toast-muted); cursor: pointer;
+}
+.cos-toast__close svg { width: 14px; height: 14px; }
+.cos-toast__action:focus-visible, .cos-toast__close:focus-visible { outline: 2px solid var(--cos-color-toast-action); outline-offset: 1px; }
+.cos-toast__timer { position: absolute; inset-inline: 0; bottom: 0; height: 3px; background: var(--cos-color-toast-track); }
+.cos-toast__timer > span { display: block; height: 100%; background: var(--cos-color-toast-action); transition: width 200ms linear; }

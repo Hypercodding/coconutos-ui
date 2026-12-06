@@ -1,0 +1,117 @@
+.cos-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cos-field__label { font: 600 13px/18px var(--cos-font-sans); color: var(--cos-color-text); }
+.cos-field__optional { font-weight: 400; color: var(--cos-color-text-muted); }
+.cos-field__help { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; line-height: 16px; color: var(--cos-color-text-muted); }
+.cos-field__counter { margin-inline-start: auto; }
+.cos-field--error .cos-field__message { color: var(--cos-color-danger); font-weight: 600; }
+.cos-field--warning .cos-field__message { color: var(--cos-color-warning); }
+.cos-field--success .cos-field__message { color: var(--cos-color-success); font-weight: 600; }
+
+/* Input shell: the border lives on the wrapper so addons, icons and buttons sit inside it. */
+.cos-input {
+  display: flex;
+  align-items: center;
+  height: var(--cos-size-control);
+  min-width: 0;
+  background: var(--cos-color-bg-surface);
+  border: 1px solid var(--cos-color-border-strong);
+  border-radius: var(--cos-radius-control);
+  overflow: hidden;
+  transition: border-color var(--cos-motion-duration-fast), box-shadow var(--cos-motion-duration-fast);
+}
+.cos-input:hover { border-color: var(--cos-color-border-hover); }
+/* Focus: 2 px green border. Drawn as 1 px border + 1 px inset shadow so nothing shifts. */
+.cos-input:focus-within {
+  border-color: var(--cos-color-border-focus);
+  box-shadow: inset 0 0 0 1px var(--cos-color-border-focus);
+}
+.cos-input--sm { height: 36px; }
+.cos-input--lg { height: var(--cos-size-control-lg); }
+.cos-input--lg .cos-input__control { font-size: 16px; } /* 16 px stops iOS zooming in */
+.cos-input--error, .cos-input--error:hover { border-color: var(--cos-color-danger); }
+.cos-input--error:focus-within { border-color: var(--cos-color-danger); box-shadow: inset 0 0 0 1px var(--cos-color-danger); }
+.cos-input--warning, .cos-input--warning:hover { border-color: var(--cos-color-warning); }
+.cos-input--warning:focus-within { border-color: var(--cos-color-warning); box-shadow: inset 0 0 0 1px var(--cos-color-warning); }
+.cos-input--success { border-color: var(--cos-color-accent); }
+.cos-input--disabled, .cos-input--disabled:hover {
+  background: var(--cos-color-bg-subtle);
+  border-color: var(--cos-color-border);
+  color: var(--cos-color-text-muted);
+  cursor: not-allowed;
+}
+.cos-input--readonly, .cos-input--readonly:hover, .cos-input--readonly:focus-within {
+  border-color: transparent;
+  box-shadow: none;
+}
+.cos-input--readonly .cos-input__control { padding-inline: 0; }
+
+.cos-input__control {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: 400 14px/20px var(--cos-font-sans);
+  color: var(--cos-color-text);
+}
+.cos-input__control::placeholder { color: var(--cos-color-text-muted); opacity: 1; }
+.cos-input__control:disabled { cursor: not-allowed; color: var(--cos-color-text-muted); }
+.cos-input__control[type='search']::-webkit-search-cancel-button { display: none; }
+.cos-input__control[type='number'] { font-variant-numeric: tabular-nums; }
+
+.cos-input__icon { display: inline-flex; padding-inline-start: 12px; color: var(--cos-color-text-muted); }
+.cos-input__icon svg { width: 16px; height: 16px; stroke-width: 2; }
+.cos-input__icon + .cos-input__control { padding-inline-start: 8px; }
+
+.cos-input__addon {
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  padding: 0 10px;
+  background: var(--cos-color-bg-subtle);
+  font: 500 13px/1 var(--cos-font-sans);
+  color: var(--cos-color-text-secondary);
+  white-space: nowrap;
+}
+.cos-input__addon--start { border-inline-end: 1px solid var(--cos-color-border); }
+.cos-input__addon--end { border-inline-start: 1px solid var(--cos-color-border); }
+
+.cos-input__toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: none; width: 40px; height: 100%;
+  border: 0; background: transparent; color: var(--cos-color-text-muted); cursor: pointer;
+}
+.cos-input__toggle svg { width: 18px; height: 18px; stroke-width: 2; }
+.cos-input__toggle:focus-visible { outline: 2px solid var(--cos-color-border-focus); outline-offset: -4px; border-radius: 6px; }
+
+.cos-search { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.cos-search__clear {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 28px; height: 28px; margin-inline-end: 6px;
+  border: 0; border-radius: 999px; background: var(--cos-color-bg-muted); color: var(--cos-color-text-secondary); cursor: pointer;
+}
+.cos-search__clear svg { width: 12px; height: 12px; stroke-width: 2.5; }
+.cos-search__result { font-size: 12px; color: var(--cos-color-text-secondary); }
+
+.cos-textarea {
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 12px;
+  background: var(--cos-color-bg-surface);
+  border: 1px solid var(--cos-color-border-strong);
+  border-radius: var(--cos-radius-control);
+  font: 400 14px/1.5 var(--cos-font-sans);
+  color: var(--cos-color-text);
+  resize: vertical;
+  outline: 0;
+}
+.cos-textarea::placeholder { color: var(--cos-color-text-muted); }
+.cos-textarea:hover { border-color: var(--cos-color-border-hover); }
+.cos-textarea:focus { border-color: var(--cos-color-border-focus); box-shadow: inset 0 0 0 1px var(--cos-color-border-focus); }
+.cos-textarea--error, .cos-textarea--error:hover, .cos-textarea--error:focus { border-color: var(--cos-color-danger); }
+.cos-textarea--warning, .cos-textarea--warning:hover { border-color: var(--cos-color-warning); }
+.cos-textarea:disabled { background: var(--cos-color-bg-subtle); border-color: var(--cos-color-border); color: var(--cos-color-text-muted); }
+.cos-textarea--grow { resize: none; overflow-y: auto; }

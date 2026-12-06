@@ -1,0 +1,54 @@
+.cos-kpi {
+  position: relative; box-sizing: border-box;
+  display: flex; flex-direction: column;
+  background: var(--cos-color-bg-surface); border: 1px solid var(--cos-color-border);
+  color: var(--cos-color-text); text-decoration: none; text-align: start;
+  font-family: var(--cos-font-sans);
+}
+a.cos-kpi:hover, button.cos-kpi:hover { border-color: var(--cos-color-border-strong); }
+.cos-kpi:focus-visible { outline: 2px solid var(--cos-color-border-focus); outline-offset: 2px; }
+button.cos-kpi { appearance: none; cursor: pointer; font: inherit; width: 100%; }
+.cos-kpi--full { gap: 10px; min-height: 172px; padding: 18px 18px 16px; border-radius: 14px; }
+.cos-kpi--compact { gap: 6px; width: 100%; min-height: 104px; padding: 12px 16px; border-radius: 12px; }
+.cos-kpi--pill { border-color: #F3D9B5; }
+.cos-kpi--selected { border-color: var(--cos-color-accent); }
+.cos-kpi--compact.cos-kpi--selected { background: var(--cos-color-bg-selected); box-shadow: 0 0 0 1px var(--cos-color-accent); }
+.cos-kpi__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.cos-kpi__label { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; line-height: 1.3; font-weight: 500; color: var(--cos-color-text-muted); }
+.cos-kpi--selected .cos-kpi__label { color: var(--cos-color-accent-hover); }
+.cos-kpi__dot { width: 8px; height: 8px; border-radius: 999px; flex: none; }
+.cos-kpi__right { display: inline-flex; align-items: center; gap: 6px; }
+.cos-kpi__pill { font: 700 11px/1.4 var(--cos-font-sans); padding: 3px 8px; border-radius: 999px; background: var(--cos-color-warning-soft); color: var(--cos-color-warning); white-space: nowrap; }
+.cos-kpi--compact .cos-kpi__pill { padding: 2px 8px; }
+.cos-kpi__value-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.cos-kpi__value { font: 600 28px/1.1 var(--cos-font-display); letter-spacing: -0.01em; }
+.cos-kpi--compact .cos-kpi__value { font-size: 24px; }
+.cos-kpi--sm .cos-kpi__value { font-size: 20px; }
+.cos-kpi__delta { display: inline-flex; align-items: center; gap: 3px; font: 700 12px/1.3 var(--cos-font-sans); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.cos-kpi__delta--compact { font-size: 11px; padding: 2px 6px 2px 5px; gap: 2px; }
+.cos-kpi__delta--compact > span { font-size: 9px; }
+.cos-kpi__delta--good { background: var(--cos-color-success-soft); color: var(--cos-color-success); }
+.cos-kpi__delta--bad { background: var(--cos-color-danger-soft); color: var(--cos-color-danger); }
+.cos-kpi__note { font-size: 12px; line-height: 1.35; color: var(--cos-color-text-muted); }
+.cos-kpi__note--tone { font-weight: 600; }
+.cos-kpi__spacer { flex: 1 1 auto; }
+.cos-kpi__progress { display: flex; flex-direction: column; gap: 6px; }
+.cos-kpi__track { display: block; height: 8px; border-radius: 999px; background: var(--cos-color-bg-muted); overflow: hidden; }
+.cos-kpi--compact .cos-kpi__track { height: 6px; }
+.cos-kpi__track > span { display: block; height: 100%; border-radius: 999px; background: var(--cos-color-accent); }
+.cos-kpi__progress-caption { display: flex; justify-content: space-between; font-size: 12px; color: var(--cos-color-text-muted); }
+.cos-kpi__progress-caption strong { color: var(--cos-color-text); font-weight: 600; }
+.cos-kpi__segments { display: flex; gap: 2px; height: 6px; border-radius: 999px; overflow: hidden; background: var(--cos-color-bg-muted); }
+.cos-kpi__segments > span { flex-basis: 0; }
+.cos-kpi__check {
+  position: absolute; top: -8px; inset-inline-end: -8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 999px; background: var(--cos-color-accent); color: #fff; border: 2px solid var(--cos-color-bg-page);
+}
+.cos-kpi__check svg { width: 10px; height: 10px; stroke-width: 4; }
+.cos-spark { display: flex; flex-direction: column; gap: 4px; }
+.cos-spark__line--good { stroke: var(--cos-color-success); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.cos-spark__line--bad { stroke: var(--cos-color-warning); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.cos-spark__area--good { fill: rgba(63, 98, 18, 0.1); }
+.cos-spark__area--bad { fill: rgba(180, 83, 9, 0.1); }
+.cos-spark__axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--cos-color-text-muted); }

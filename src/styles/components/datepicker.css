@@ -1,0 +1,48 @@
+.cos-datepicker { padding: 14px; gap: 10px; width: 300px; }
+.cos-calendar { display: flex; flex-direction: column; gap: 10px; }
+.cos-calendar__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cos-calendar__title { font-size: 14px; }
+.cos-calendar__nav, .cos-calendar__nav-spacer { width: 32px; height: 32px; flex: none; }
+.cos-calendar__nav { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--cos-color-border); border-radius: 8px; background: #fff; color: var(--cos-color-text); cursor: pointer; }
+.cos-calendar__nav svg { width: 14px; height: 14px; }
+[dir='rtl'] .cos-calendar__nav svg { transform: scaleX(-1); }
+.cos-calendar__nav:focus-visible { outline: 2px solid var(--cos-color-border-focus); outline-offset: 2px; }
+.cos-calendar__grid { display: flex; flex-direction: column; gap: 2px; }
+.cos-calendar__row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.cos-calendar__weekday { padding: 4px 0; text-align: center; font: 600 11px/16px var(--cos-font-sans); color: var(--cos-color-text-muted); }
+.cos-calendar__day {
+  width: 100%; height: 36px; padding: 0; border: 1px solid transparent; border-radius: 8px;
+  background: #fff; color: var(--cos-color-text); font: 400 13px/1 var(--cos-font-sans); cursor: pointer;
+}
+.cos-range .cos-calendar__day { height: 34px; }
+.cos-calendar__day:hover { background: var(--cos-color-bg-hover); }
+.cos-calendar__day:focus-visible { outline: 2px solid var(--cos-color-border-focus); outline-offset: 0; }
+.cos-calendar__day--outside { color: var(--cos-color-text-muted); }
+.cos-calendar__day--today { border-color: var(--cos-color-accent); font-weight: 600; }
+.cos-calendar__day--in-range { background: var(--cos-color-accent-soft); color: var(--cos-color-accent-hover); border-radius: 0; }
+.cos-calendar__day--selected, .cos-calendar__day--selected:hover { background: var(--cos-color-accent); color: #fff; font-weight: 600; border-color: transparent; }
+.cos-calendar__day:disabled { color: var(--cos-color-text-subtle); background: transparent; cursor: not-allowed; }
+.cos-calendar__blank { height: 34px; }
+.cos-datepicker__quick { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid var(--cos-color-border-subtle); }
+.cos-quick-chip { height: 30px; padding: 0 10px; border: 1px solid var(--cos-color-border-strong); border-radius: 999px; background: #fff; color: var(--cos-color-text); font: 600 12px/1 var(--cos-font-sans); cursor: pointer; }
+.cos-quick-chip--on { border-color: var(--cos-color-accent); background: var(--cos-color-accent-soft); color: var(--cos-color-accent-hover); }
+.cos-quick-chip:focus-visible { outline: 2px solid var(--cos-color-border-focus); outline-offset: 2px; }
+
+.cos-range-trigger { width: auto; }
+.cos-range-trigger > svg { width: 16px; height: 16px; color: var(--cos-color-text-muted); }
+.cos-range { padding: 0; gap: 0; }
+.cos-range__main { display: flex; }
+.cos-range__presets { display: flex; flex-direction: column; gap: 2px; width: 170px; padding: 10px; border-inline-end: 1px solid var(--cos-color-border-subtle); }
+.cos-range__preset { display: flex; align-items: center; height: 36px; padding: 0 10px; border-radius: 8px; font: 500 14px/1 var(--cos-font-sans); cursor: pointer; }
+.cos-range__preset:hover { background: var(--cos-color-bg-hover); }
+.cos-range__preset[aria-selected='true'] { background: var(--cos-color-accent-soft); color: var(--cos-color-accent-hover); font-weight: 600; }
+.cos-range__preset:focus-visible { outline: 2px solid var(--cos-color-border-focus); }
+.cos-range__months { display: flex; gap: 24px; padding: 14px 18px; }
+.cos-range__months .cos-calendar { width: 252px; }
+.cos-range__footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--cos-color-border-subtle); font-size: 13px; }
+.cos-range__actions { display: inline-flex; gap: 8px; }
+@media (max-width: 720px) {
+  .cos-range__main { flex-direction: column; }
+  .cos-range__presets { width: auto; flex-direction: row; flex-wrap: wrap; border-inline-end: 0; border-bottom: 1px solid var(--cos-color-border-subtle); }
+  .cos-range__months > :last-child { display: none; }
+}

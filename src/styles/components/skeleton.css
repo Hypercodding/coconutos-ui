@@ -1,0 +1,10 @@
+.cos-skeleton { display: block; background: var(--cos-color-bg-muted); animation: cos-pulse 1.4s ease-in-out infinite; }
+.cos-skeleton--text { height: 12px; border-radius: 6px; }
+.cos-skeleton--pill { height: 20px; width: 76px; border-radius: 999px; }
+.cos-skeleton--box { width: 18px; height: 18px; border-radius: 5px; }
+.cos-skeleton--circle { width: 32px; height: 32px; border-radius: 999px; }
+.cos-skeleton--card { height: 96px; border-radius: 12px; }
+@keyframes cos-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+/* Standalone spinner (buttons and toasts have their own). */
+.cos-spinner { flex: none; animation: cos-spin 0.8s linear infinite; }
