@@ -1,0 +1,67 @@
+.cos-dialog-overlay {
+  position: fixed; inset: 0; z-index: var(--cos-z-dialog);
+  background: var(--cos-color-bg-overlay);
+  animation: cos-fade-in var(--cos-motion-duration) ease-out;
+}
+.cos-dialog {
+  position: fixed; z-index: var(--cos-z-dialog);
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; gap: 14px;
+  width: calc(100vw - 32px); max-height: calc(100dvh - 48px); overflow-y: auto;
+  padding: 24px; border-radius: var(--cos-radius-panel);
+  background: var(--cos-color-bg-surface); box-shadow: var(--cos-shadow-md);
+  animation: cos-dialog-in var(--cos-motion-duration) var(--cos-motion-ease-out);
+}
+.cos-dialog:focus { outline: none; }
+@keyframes cos-dialog-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 6px)) scale(0.98); } to { opacity: 1; transform: translate(-50%, -50%); } }
+.cos-dialog--sm { max-width: var(--cos-size-dialog-sm); }
+.cos-dialog--md { max-width: var(--cos-size-dialog-md); }
+.cos-dialog--lg { max-width: var(--cos-size-dialog-lg); }
+.cos-dialog--xl { max-width: var(--cos-size-dialog-xl); }
+.cos-dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.cos-dialog__title { margin: 0; font: 600 18px/26px var(--cos-font-sans); color: var(--cos-color-text); }
+.cos-dialog__desc { margin: 0; font-size: 14px; line-height: 1.55; color: var(--cos-color-text-secondary); }
+.cos-dialog__body { display: flex; flex-direction: column; gap: 14px; }
+.cos-dialog__footer { display: flex; gap: 8px; margin-top: 6px; }
+.cos-dialog__footer--end { justify-content: flex-end; }
+.cos-dialog__footer--between { justify-content: space-between; }
+.cos-dialog__footer--stack { flex-direction: column; }
+.cos-dialog__footer--stack > * { width: 100%; }
+.cos-dialog__close {
+  flex: 0 0 32px; display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--cos-color-text-muted); cursor: pointer;
+}
+.cos-dialog__close:hover { background: var(--cos-color-bg-hover); color: var(--cos-color-text); }
+.cos-dialog__close:focus-visible { outline: 2px solid var(--cos-color-border-focus); outline-offset: 2px; }
+.cos-dialog__close svg { width: 16px; height: 16px; stroke-width: 2; }
+.cos-dialog__note { padding: 10px 12px; border-radius: 10px; background: var(--cos-color-bg-subtle); font-size: 13px; line-height: 1.5; color: var(--cos-color-text-secondary); }
+.cos-dialog__typeword { font-weight: 600; letter-spacing: 0.08em; }
+
+.cos-sheet {
+  position: fixed; z-index: var(--cos-z-drawer);
+  display: flex; flex-direction: column;
+  background: var(--cos-color-bg-surface); box-shadow: var(--cos-shadow-lg);
+}
+.cos-sheet:focus { outline: none; }
+.cos-sheet--end {
+  top: 0; bottom: 0; inset-inline-end: 0;
+  width: min(var(--cos-size-drawer), 100vw);
+  animation: cos-slide-in-end var(--cos-motion-duration-slow) var(--cos-motion-ease-out);
+}
+[dir='rtl'] .cos-sheet--end, .cos-sheet--end:dir(rtl) { animation-name: cos-slide-in-start; }
+.cos-sheet--bottom {
+  left: 0; right: 0; bottom: 0; max-height: 85dvh;
+  border-radius: 16px 16px 0 0;
+  padding: 8px 12px calc(28px + env(safe-area-inset-bottom));
+  animation: cos-slide-up var(--cos-motion-duration-slow) var(--cos-motion-ease-out);
+}
+.cos-sheet__grabber { align-self: center; width: 36px; height: 4px; margin-bottom: 8px; border-radius: 999px; background: var(--cos-color-border-strong); }
+.cos-sheet__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cos-sheet--end .cos-sheet__head { padding: 20px 24px 12px; border-bottom: 1px solid var(--cos-color-border); }
+.cos-sheet__title { margin: 0; font: 600 16px/24px var(--cos-font-sans); }
+.cos-sheet--bottom .cos-sheet__title { margin: 0 0 6px 8px; }
+.cos-sheet__body { flex: 1 1 auto; overflow-y: auto; }
+.cos-sheet--end .cos-sheet__body { padding: 20px 24px; }
+.cos-sheet__footer { display: flex; gap: 8px; justify-content: flex-end; }
+.cos-sheet--end .cos-sheet__footer { padding: 16px 24px; border-top: 1px solid var(--cos-color-border); }
+.cos-sheet--bottom .cos-sheet__footer { flex-direction: column; margin-top: 6px; }

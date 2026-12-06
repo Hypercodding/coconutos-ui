@@ -1,0 +1,14 @@
+.cos-progress { display: flex; flex-direction: column; gap: 6px; }
+.cos-progress__head { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.cos-progress__track { height: 8px; border-radius: 999px; background: var(--cos-color-bg-muted); overflow: hidden; }
+.cos-progress__fill { height: 100%; border-radius: 999px; background: var(--cos-color-accent); transition: width var(--cos-motion-duration-slow) var(--cos-motion-ease-out); }
+.cos-progress__desc { font-size: 12px; color: var(--cos-color-text-muted); }
+.cos-progress--warning .cos-progress__fill { background: var(--cos-color-warning); }
+.cos-progress--warning .cos-progress__value { color: var(--cos-color-warning); }
+.cos-progress--danger .cos-progress__fill { background: var(--cos-color-danger); }
+.cos-progress--danger .cos-progress__value { color: var(--cos-color-danger); }
+
+.cos-stacked { display: flex; flex-direction: column; gap: 6px; }
+.cos-stacked__bar { display: flex; gap: 2px; height: 8px; border-radius: 999px; overflow: hidden; background: var(--cos-color-bg-muted); }
+.cos-stacked__bar > span { flex-basis: 0; min-width: 4px; }
+.cos-stacked__legend { font-size: 12px; color: var(--cos-color-text-muted); }

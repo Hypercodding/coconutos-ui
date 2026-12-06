@@ -1,0 +1,15 @@
+.cos-tooltip {
+  z-index: var(--cos-z-tooltip);
+  display: inline-flex; align-items: center; gap: 6px;
+  max-width: 280px;
+  padding: 6px 10px; border-radius: 6px;
+  background: var(--cos-color-bg-inverse); color: #fff;
+  font: 500 12px/1.45 var(--cos-font-sans);
+  animation: cos-fade-in var(--cos-motion-duration-fast) ease-out;
+}
+.cos-tooltip__arrow { fill: var(--cos-color-bg-inverse); }
+.cos-tooltip__kbd { font: 600 11px/16px var(--cos-font-sans); border: 1px solid var(--cos-color-text-muted); border-radius: 4px; padding: 0 5px; }
+.cos-kbd {
+  display: inline-block; font: 600 11px/16px var(--cos-font-sans); color: var(--cos-color-text-secondary);
+  background: #fff; border: 1px solid var(--cos-color-border-strong); border-radius: 5px; padding: 1px 6px;
+}

@@ -1,0 +1,19 @@
+.cos-icon-badge { display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 999px; }
+.cos-icon-badge svg { width: 50%; height: 50%; }
+.cos-icon-badge--success { background: var(--cos-color-success-soft); color: var(--cos-color-success); }
+.cos-icon-badge--warning { background: var(--cos-color-warning-soft); color: var(--cos-color-warning); }
+.cos-icon-badge--info { background: var(--cos-color-info-soft); color: var(--cos-color-info); }
+.cos-icon-badge--danger { background: var(--cos-color-danger-soft); color: var(--cos-color-danger); }
+.cos-icon-badge--neutral { background: var(--cos-color-bg-muted); color: var(--cos-color-text-secondary); }
+
+.cos-empty { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.cos-empty--inline { align-items: center; text-align: center; padding: 24px 16px; }
+.cos-empty--page { padding: 40px 20px; gap: 14px; max-width: 520px; }
+.cos-empty__title { margin: 0; font: 600 16px/24px var(--cos-font-sans); }
+.cos-empty--page .cos-empty__title { font: 600 24px/1.2 var(--cos-font-display); }
+.cos-empty__body { font-size: 14px; line-height: 1.55; color: var(--cos-color-text-secondary); max-width: 46ch; }
+.cos-empty--page .cos-empty__body { font-size: 15px; }
+.cos-empty__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.cos-empty--inline .cos-empty__actions { justify-content: center; }
+.cos-empty--page .cos-empty__actions { flex-direction: column; align-self: stretch; }
+.cos-empty__foot { margin: 0; font-size: 13px; color: var(--cos-color-text-muted); }

@@ -1,0 +1,95 @@
+.cos-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--cos-size-control);
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--cos-radius-control);
+  font: 600 14px/1 var(--cos-font-sans);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--cos-motion-duration-fast), border-color var(--cos-motion-duration-fast), color var(--cos-motion-duration-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+.cos-btn:focus-visible {
+  outline: 2px solid var(--cos-color-border-focus);
+  outline-offset: 2px;
+}
+.cos-btn svg { flex: none; width: 16px; height: 16px; }
+.cos-btn__label { overflow: hidden; text-overflow: ellipsis; }
+
+/* Sizes */
+.cos-btn--sm { height: var(--cos-size-control-sm); padding: 0 10px; gap: 6px; border-radius: 6px; font-size: 13px; }
+.cos-btn--sm svg { width: 14px; height: 14px; }
+.cos-btn--xs { height: 30px; padding: 0 10px; gap: 6px; border-radius: 6px; font-size: 13px; }
+.cos-btn--xs svg { width: 14px; height: 14px; }
+.cos-btn--lg { height: var(--cos-size-control-lg); padding: 0 20px; font-size: 15px; border-radius: 10px; }
+.cos-btn--xl { height: 52px; padding: 0 24px; font-size: 16px; border-radius: 10px; }
+.cos-btn--full { display: flex; width: 100%; }
+
+/* Variants */
+.cos-btn--primary { background: var(--cos-color-primary); color: var(--cos-color-primary-text); }
+.cos-btn--primary:hover { background: var(--cos-color-primary-hover); }
+.cos-btn--secondary { background: var(--cos-color-bg-surface); color: var(--cos-color-text); border-color: var(--cos-color-border-strong); }
+.cos-btn--secondary:hover { border-color: var(--cos-color-border-hover); }
+.cos-btn--ghost { background: transparent; color: var(--cos-color-accent); }
+.cos-btn--ghost:hover { background: var(--cos-color-bg-hover); color: var(--cos-color-accent-hover); }
+.cos-btn--quiet { background: transparent; color: var(--cos-color-text-muted); }
+.cos-btn--quiet:hover { background: var(--cos-color-bg-hover); color: var(--cos-color-text); }
+.cos-btn--danger { background: var(--cos-color-danger); color: #fff; }
+.cos-btn--danger:hover { background: var(--cos-color-danger-hover); }
+.cos-btn--danger-ghost { background: transparent; color: var(--cos-color-danger); padding-inline: 12px; }
+.cos-btn--danger-ghost:hover { background: var(--cos-color-danger-soft); }
+.cos-btn--danger-outline { background: #fff; color: var(--cos-color-danger); border-color: var(--cos-color-danger); }
+.cos-btn--danger-outline:hover { background: var(--cos-color-danger-soft); }
+.cos-btn--brand-outline { background: #fff; color: var(--cos-color-accent); border-color: var(--cos-color-accent); }
+.cos-btn--brand-outline:hover { background: var(--cos-color-accent-soft); }
+.cos-btn--soft { background: var(--cos-color-accent-soft); color: var(--cos-color-accent); }
+.cos-btn--soft:hover { background: var(--cos-palette-palm200); }
+.cos-btn--dashed { background: #fff; color: var(--cos-color-text); border: 1px dashed var(--cos-color-border-strong); }
+.cos-btn--dashed:hover { border-color: var(--cos-color-border-hover); }
+.cos-btn--ai-solid { background: var(--cos-color-ai); color: #fff; }
+.cos-btn--ai-solid:hover { background: var(--cos-color-ai-hover); }
+.cos-btn--ai { background: var(--cos-color-ai-soft); color: var(--cos-color-ai); border-color: var(--cos-color-ai-border); }
+.cos-btn--ai:hover { border-color: var(--cos-color-ai); }
+
+.cos-btn--pressed,
+.cos-btn--secondary[aria-expanded='true'] {
+  background: var(--cos-color-accent-soft);
+  border-color: var(--cos-color-accent);
+  color: var(--cos-color-accent-hover);
+}
+
+/* Disabled (hard) and soft-disabled (focusable, explains itself in a tooltip) look the same. */
+.cos-btn:disabled,
+.cos-btn[aria-disabled='true'] {
+  background: var(--cos-color-disabled-bg);
+  border-color: transparent;
+  color: var(--cos-color-disabled-text);
+  cursor: not-allowed;
+}
+.cos-btn--ghost:disabled, .cos-btn--quiet:disabled, .cos-btn--danger-ghost:disabled,
+.cos-btn--ghost[aria-disabled='true'], .cos-btn--quiet[aria-disabled='true'], .cos-btn--danger-ghost[aria-disabled='true'] {
+  background: transparent;
+}
+/* AI buttons while AI is paused: bordered grey (design: AI-paused state). */
+.cos-btn--ai:disabled, .cos-btn--ai[aria-disabled='true'] { background: var(--cos-color-bg-subtle); border-color: var(--cos-color-border); }
+.cos-btn--loading { cursor: progress; }
+.cos-btn__spinner { animation: cos-spin 0.8s linear infinite; }
+
+/* Icon buttons */
+.cos-icon-btn { padding: 0; width: var(--cos-size-control); }
+.cos-icon-btn--sm { width: var(--cos-size-control-sm); }
+.cos-icon-btn--lg { width: var(--cos-size-control-lg); }
+.cos-icon-btn--ghost { border-color: transparent; width: 32px; height: 32px; border-radius: 8px; }
+.cos-icon-btn--ghost.cos-btn--quiet { color: var(--cos-color-text-secondary); }
+.cos-icon-btn--info {
+  width: 24px; height: 24px; border-radius: 999px; border: 0;
+  background: var(--cos-color-bg-muted); color: var(--cos-color-text-secondary); font: 700 12px/1 var(--cos-font-sans);
+}
+.cos-icon-btn--info svg { width: 14px; height: 14px; }
+

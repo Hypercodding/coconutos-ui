@@ -1,0 +1,59 @@
+.cos-alert {
+  display: flex; gap: 10px;
+  padding: 12px 14px; border: 1px solid; border-radius: 10px;
+  font-size: 14px; line-height: 20px; color: var(--cos-color-text);
+}
+.cos-alert__icon {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 999px;
+  font: 700 12px/1 var(--cos-font-sans); color: #fff;
+}
+.cos-alert__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cos-alert__action { font-size: 13px; font-weight: 600; }
+.cos-alert__action a { color: var(--cos-color-text-link); }
+.cos-alert--info { background: var(--cos-color-info-soft); border-color: var(--cos-color-info-border); }
+.cos-alert--info .cos-alert__icon { background: var(--cos-color-info); }
+.cos-alert--info .cos-alert__title { color: var(--cos-color-info); }
+.cos-alert--success { background: var(--cos-color-success-soft); border-color: var(--cos-color-success-border); }
+.cos-alert--success .cos-alert__icon { background: var(--cos-color-success); }
+.cos-alert--success .cos-alert__title { color: var(--cos-color-success); }
+.cos-alert--warning { background: var(--cos-color-warning-soft); border-color: var(--cos-color-warning-border); }
+.cos-alert--warning .cos-alert__icon { background: var(--cos-color-warning); }
+.cos-alert--warning .cos-alert__title { color: var(--cos-color-warning); }
+.cos-alert--danger { background: var(--cos-color-danger-soft); border-color: var(--cos-color-danger-border); }
+.cos-alert--danger .cos-alert__icon { background: var(--cos-color-danger); }
+.cos-alert--danger .cos-alert__title { color: var(--cos-color-danger); }
+.cos-alert--neutral { background: var(--cos-color-bg-muted); border-color: var(--cos-color-border-strong); }
+.cos-alert--neutral .cos-alert__icon { background: var(--cos-color-text-muted); }
+
+.cos-banner {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  padding: 12px 16px; border: 1px solid; border-radius: 10px;
+  font-size: 14px; line-height: 20px; color: var(--cos-color-text);
+}
+.cos-banner__label { white-space: nowrap; }
+.cos-banner__body { flex: 1 1 520px; min-width: 0; }
+.cos-banner__actions { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+.cos-banner__position { font-size: 12px; color: var(--cos-color-text-muted); }
+.cos-banner__action {
+  height: 36px; border-radius: 8px; font: 600 13px/1 var(--cos-font-sans); white-space: nowrap; cursor: pointer;
+}
+.cos-banner__action:focus-visible, .cos-banner__dismiss:focus-visible { outline: 2px solid var(--cos-color-border-focus); outline-offset: 2px; }
+.cos-banner__action--primary { padding: 0 12px; background: #fff; border: 1px solid var(--cos-color-border-strong); color: var(--cos-color-text); }
+.cos-banner__action--secondary { padding: 0 10px; background: transparent; border: 0; color: var(--cos-color-accent); }
+.cos-banner__dismiss {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border: 0; border-radius: 8px; background: transparent; color: inherit; cursor: pointer;
+}
+.cos-banner__dismiss svg { width: 14px; height: 14px; }
+.cos-banner--neutral { background: var(--cos-color-bg-muted); border-color: var(--cos-color-border-strong); }
+.cos-banner--info { background: var(--cos-color-info-soft); border-color: var(--cos-color-info-border); }
+.cos-banner--info .cos-banner__label { color: var(--cos-color-info); }
+.cos-banner--warning { background: var(--cos-color-warning-soft); border-color: var(--cos-color-warning-border); }
+.cos-banner--warning .cos-banner__label { color: var(--cos-color-warning); }
+.cos-banner--danger { background: var(--cos-color-danger-soft); border-color: var(--cos-color-danger-border); }
+.cos-banner--danger .cos-banner__label { color: var(--cos-color-danger); }
+.cos-banner--staff { background: var(--cos-color-danger); border-color: var(--cos-color-danger); color: #fff; }
+.cos-banner--staff .cos-banner__action--primary { border-color: #fff; color: var(--cos-color-danger); }
+.cos-banner--staff .cos-banner__action--secondary { color: #fff; }
+.cos-banner--staff .cos-banner__position { color: rgba(255, 255, 255, 0.8); }
