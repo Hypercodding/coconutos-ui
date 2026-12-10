@@ -1,0 +1,17 @@
+/* Coconut OS mark, lockup and the "Powered by" footer. */
+.cos-mark,
+.cos-lockup { display: block; flex: none; color: inherit; }
+
+/* The three dots pulse while something computes: 1.2 s cycle, 160 ms stagger. */
+.cos-mark--pulse .cos-mark__dot { animation: cos-dot-pulse var(--cos-motion-pulse) var(--cos-motion-ease-out) infinite; }
+.cos-mark--pulse .cos-mark__dot:nth-of-type(3) { animation-delay: var(--cos-motion-pulse-stagger); }
+.cos-mark--pulse .cos-mark__dot:nth-of-type(4) { animation-delay: calc(var(--cos-motion-pulse-stagger) * 2); }
+@keyframes cos-dot-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .cos-mark--pulse .cos-mark__dot { animation: none; } }
+
+.cos-powered { display: flex; justify-content: center; padding: 24px 16px 16px; }
+.cos-powered__link { display: inline-flex; color: var(--cos-color-text); text-decoration: none; opacity: 0.9; }
+a.cos-powered__link:hover { opacity: 1; }
+.cos-powered__words { fill: var(--cos-color-text-muted); }
+.cos-powered__name { fill: var(--cos-color-text); }
+.cos-powered svg { display: block; }

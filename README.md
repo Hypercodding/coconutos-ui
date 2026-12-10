@@ -1,8 +1,8 @@
 # @coconutos/ui
 
-The CoconutOS design system as one npm package: design tokens, formatting rules, 93 React components for the team app, and 57 phone-first components for the client portal and the public client pages (pay, quote, sign, review).
+The Coconut OS design system as one npm package: design tokens, formatting rules, 93 React components for the team app, and 57 phone-first components for the client portal and the public client pages (pay, quote, sign, review).
 
-Everything here comes from the CoconutOS product design canvas. Values (colours, sizes, wording) are copied from the boards, not invented. Where the boards disagreed or left a gap, the decision is written down in [docs/DECISIONS.md](docs/DECISIONS.md).
+Everything here comes from the Coconut OS product design canvas. Values (colours, sizes, wording) are copied from the boards, not invented. Where the boards disagreed or left a gap, the decision is written down in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 | Entry | What it is | Runs on the server? |
 |---|---|---|

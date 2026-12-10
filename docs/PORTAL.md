@@ -4,7 +4,7 @@ Import from `@coconutos/ui/portal`. These components build the client portal (`/
 
 ## Ground rules from the design
 
-1. **Agency brand, not CoconutOS.** The header shows the workspace's initial tile (or `logoSrc`) and name. Client pages show no CoconutOS attribution.
+1. **Agency brand, not CoconutOS.** The header shows the workspace's initial tile (or `logoSrc`) and name. Client pages show no Coconut OS attribution.
 2. **Phone first.** Designed at 390 px. At 768 px and up the portal switches to the desktop header and a 1280 px centred column. Public pages stay a single column (max 560 px).
 3. **Phone sizes.** Buttons 48 px (52 px for the hero action), radius 10, 15–16 px text. Inputs 48 px. Tap targets at least 44 px.
 4. **Words.** Use the client wording: "Was due 24 Nov 2026", "Being checked", "Part paid · due 5 Dec", "Your decision", "Waiting for you". Sentence case. Buttons are a verb and an object: "Approve this version", "Send me a new link".

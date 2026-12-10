@@ -1,6 +1,6 @@
 .cos-dropzone {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  padding: 16px; border: 1.5px dashed var(--cos-color-border-strong); border-radius: 12px; background: #fff; text-align: center;
+  padding: 16px; border: 1.5px dashed var(--cos-color-border-strong); border-radius: 12px; background: var(--cos-color-bg-surface); text-align: center;
 }
 .cos-dropzone--over { border: 2px solid var(--cos-color-accent); background: var(--cos-color-accent-soft); }
 .cos-dropzone--over .cos-dropzone__icon { color: var(--cos-color-accent); }
@@ -23,7 +23,7 @@
 .cos-file__top { display: flex; justify-content: space-between; gap: 12px; }
 .cos-file__name { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cos-file__size { flex: none; font-size: 12px; color: var(--cos-color-text-muted); }
-.cos-file__bar { display: block; height: 6px; border-radius: 999px; background: #D7E7DE; overflow: hidden; }
+.cos-file__bar { display: block; height: 6px; border-radius: 999px; background: var(--cos-color-bg-muted); overflow: hidden; }
 .cos-file__bar > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cos-color-accent-hover), var(--cos-color-accent) 60%, #1A8A63); transition: width 300ms ease-out; }
 .cos-file__msg { font-size: 12px; color: var(--cos-color-text-muted); }
 .cos-file__msg--done, .cos-file__msg--checking { color: var(--cos-color-success); font-weight: 600; }

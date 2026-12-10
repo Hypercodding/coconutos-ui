@@ -574,9 +574,9 @@ type Deal = { id: string; title: string; client: string; value: string; owner: s
 const STAGES = ['New', 'Qualified', 'Proposal sent', 'Negotiation'] as const;
 const STAGE_META: Record<string, { color: string; total: string; prob: string; weighted: string; count: number; more: string; fx?: boolean }> = {
   New: { color: '#7C8A93', total: 'PKR 3.1M', prob: '10%', weighted: '0.3M', count: 5, more: 'Show 3 more · PKR 1.0M' },
-  Qualified: { color: '#2563EB', total: '≈ PKR 4.8M', prob: '25%', weighted: '1.2M', count: 4, more: 'Show 1 more · PKR 1.7M', fx: true },
+  Qualified: { color: '#2C5BA0', total: '≈ PKR 4.8M', prob: '25%', weighted: '1.2M', count: 4, more: 'Show 1 more · PKR 1.7M', fx: true },
   'Proposal sent': { color: '#0E7490', total: 'PKR 7.9M', prob: '50%', weighted: '4.0M', count: 5, more: 'Show 2 more · PKR 4.3M' },
-  Negotiation: { color: '#B45309', total: 'PKR 5.8M', prob: '75%', weighted: '4.4M', count: 4, more: 'Show 2 more · PKR 1.6M' },
+  Negotiation: { color: '#9A5B06', total: 'PKR 5.8M', prob: '75%', weighted: '4.4M', count: 4, more: 'Show 2 more · PKR 1.6M' },
 };
 const D = (id: string, stage: string, title: string, client: string, value: string, owner: string, close: string, next: string, t: Deal['t'], age: string, quiet?: boolean): Deal =>
   ({ id, stage, title, client, value, owner, close, next, t, age, quiet });
@@ -1634,7 +1634,7 @@ function Clients() {
             <KpiTile variant="compact" filter selected={f === 'healthy'} onClick={() => pick('healthy')} label="Healthy (70–100)" value="15" tone="good" delta="2" deltaVs="November" up good note="65% of active clients · paying on time" segments={segs('good')} />
             <KpiTile variant="compact" filter selected={f === 'watch'} onClick={() => pick('watch')} label="Watch (50–69)" value="5" tone="warn" note="22% of active clients · one thing slipping" segments={segs('warn')} />
             <KpiTile variant="compact" filter selected={f === 'risk'} onClick={() => pick('risk')} label="At risk (0–49)" value="3" tone="danger" delta="1" deltaVs="November" up good={false} note="Al Noor Dental, Zaitoon Foods, Tariq Motors" segments={segs('danger')} />
-            <KpiTile variant="compact" filter selected={f === 'prospects'} onClick={() => pick('prospects')} label="Prospects" value="6" note="No signed work yet" segments={[{ value: 23, label: 'Active clients', dim: true }, { value: 6, label: 'Prospects', color: '#3F4B45' }, { value: 2, label: 'Past clients', dim: true }]} />
+            <KpiTile variant="compact" filter selected={f === 'prospects'} onClick={() => pick('prospects')} label="Prospects" value="6" note="No signed work yet" segments={[{ value: 23, label: 'Active clients', dim: true }, { value: 6, label: 'Prospects', color: '#52514C' }, { value: 2, label: 'Past clients', dim: true }]} />
           </div>
         )}
 

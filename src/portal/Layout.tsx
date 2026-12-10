@@ -1,9 +1,11 @@
 import * as React from 'react';
 import { ChevronLeft, Search, Sparkles } from 'lucide-react';
 import { cn } from '../lib/cn';
+import { PoweredByCoconut } from '../brand/Brand';
 
 /**
- * Client portal layout. The portal shows the AGENCY's brand (the workspace), never CoconutOS.
+ * Client portal layout. The portal leads with the AGENCY's brand (the workspace). Coconut OS signs only
+ * in a quiet "Powered by Coconut OS" footer at the bottom of every client page (decided 2 Dec 2026).
  *
  * Phone (< 768 px): white header, page content, 4-tab bar at the bottom.
  * Desktop (≥ 768 px): 72 px header with inline nav, search, Ask and account; content up to 1280 px, centred.
@@ -76,10 +78,12 @@ export interface PortalShellProps extends React.HTMLAttributes<HTMLDivElement> {
   phoneHeader?: React.ReactNode;
   /** Sticky bar at the bottom of the phone screen (replaces the tab bar). */
   actionBar?: React.ReactNode;
+  /** The "Powered by Coconut OS" footer. On by default; pass false only for embedded previews. */
+  poweredBy?: boolean;
   children: React.ReactNode;
 }
 
-export function PortalShell({ brand, clientName, user, nav = [], active, accountHref = '#', onSearch, askHref, onAsk, linkAs: Link = 'a', hideTabBar, phoneHeader, actionBar, children, className, ...rest }: PortalShellProps) {
+export function PortalShell({ brand, clientName, user, nav = [], active, accountHref = '#', onSearch, askHref, onAsk, linkAs: Link = 'a', hideTabBar, phoneHeader, actionBar, poweredBy = true, children, className, ...rest }: PortalShellProps) {
   return (
     <div className={cn('cos-p-shell', className)} {...rest}>
       <a href="#cos-p-main" className="cos-skip-link">
@@ -89,6 +93,7 @@ export function PortalShell({ brand, clientName, user, nav = [], active, account
       <PortalDesktopNav className="cos-p-shell__desktop-header" brand={brand} clientName={clientName} user={user} nav={nav} active={active} accountHref={accountHref} onSearch={onSearch} askHref={askHref} onAsk={onAsk} linkAs={Link} />
       <main id="cos-p-main" className="cos-p-shell__main" tabIndex={-1}>
         {children}
+        {poweredBy && <PoweredByCoconut className="cos-p-shell__powered" />}
       </main>
       {actionBar}
       {!hideTabBar && !actionBar && nav.length > 0 && <PortalTabBar className="cos-p-shell__tabbar" nav={nav} active={active} linkAs={Link} />}
@@ -341,12 +346,14 @@ export function PortalColumns({ main, side, className }: { main: React.ReactNode
 }
 
 /** Centred column for public pages (pay, quote, sign, review): 390 px phone design, max 560 on desktop. */
-export function PublicPage({ header, children, actionBar, footer, className }: { header: React.ReactNode; children: React.ReactNode; actionBar?: React.ReactNode; footer?: React.ReactNode; className?: string }) {
+/** Every public page ends with the quiet "Powered by Coconut OS" footer; pass `poweredBy={false}` only for embedded previews. */
+export function PublicPage({ header, children, actionBar, footer, poweredBy = true, className }: { header: React.ReactNode; children: React.ReactNode; actionBar?: React.ReactNode; footer?: React.ReactNode; poweredBy?: boolean; className?: string }) {
   return (
     <div className={cn('cos-p-public', className)}>
       {header}
       <main className="cos-p-public__main">{children}</main>
       {footer && <footer className="cos-p-public__footer">{footer}</footer>}
+      {poweredBy && <PoweredByCoconut className="cos-p-public__powered" />}
       {actionBar}
     </div>
   );

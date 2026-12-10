@@ -10,7 +10,7 @@ export default function QuotePage() {
   const tax = Math.round(sub * 0.16);
   return (
     <PublicPage header={<PortalHeader brand={{ name: 'Coconut Studio' }} end={<a href="#pdf" aria-label="Download this quote as a PDF">PDF</a>} />}>
-      <PortalPageHeader eyebrow="Quote Q-0087 · version 2 · for Margalla Properties" title="Website redesign" description={<span style={{ color: '#B45309', fontWeight: 600 }}>Valid until 15 Dec 2026</span>} />
+      <PortalPageHeader eyebrow="Quote Q-0087 · version 2 · for Margalla Properties" title="Website redesign" description={<span style={{ color: '#9A5B06', fontWeight: 600 }}>Valid until 15 Dec 2026</span>} />
       <PortalSection title="What is included">
         <LineItems items={[{ label: 'UX research and sitemap', value: '250,000' }, { label: 'UI design, 12 page templates', value: '420,000' }, { label: 'Next.js build and content editor', value: '900,000' }, { label: 'Search set-up', value: '130,000' }]} />
       </PortalSection>

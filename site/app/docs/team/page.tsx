@@ -23,7 +23,7 @@ export default function TeamPage() {
       <h1>The studio side, for every role</h1>
       <p className="lead">
         The team app is where the studio works: Today, approvals, leads and deals, quotes and contracts, projects, invoices, tickets and
-        settings. It follows the <em>CoconutOS Product Design v1</em> canvas screen by screen, built only from <code>@coconutos/ui</code>.
+        settings. It follows the <em>Coconut OS Product Design v1</em> canvas screen by screen, built only from <code>@coconutos/ui</code>.
         What a person sees depends on their role.
       </p>
       <ul>

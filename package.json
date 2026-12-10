@@ -1,7 +1,7 @@
 {
   "name": "@coconutos/ui",
   "version": "0.1.0",
-  "description": "CoconutOS design system: tokens, styles and React components for the team app and the client portal.",
+  "description": "Coconut OS design system: tokens, styles and React components for the team app and the client portal.",
   "license": "UNLICENSED",
   "private": false,
   "type": "module",

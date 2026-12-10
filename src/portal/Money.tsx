@@ -59,7 +59,7 @@ export function InvoiceTotals({ items, size = 'phone', className, ...rest }: Inv
       {items.map((t) => (
         <div key={t.label}>
           <span>{t.label}</span>
-          <strong className="cos-num">{t.value}</strong>
+          <strong className="cos-num cos-mono">{t.value}</strong>
         </div>
       ))}
     </div>
@@ -89,7 +89,7 @@ export function InvoiceRow({ number, title, amount, statusText, tone = 'neutral'
         </span>
         {statusText && <span className={cn('cos-p-invrow__status', `cos-p-tone-text--${tone}`)}>{statusText}</span>}
       </span>
-      <strong className="cos-num">{amount}</strong>
+      <strong className="cos-num cos-mono">{amount}</strong>
     </Tag>
   );
 }
@@ -128,7 +128,7 @@ export function InvoiceCard({ title, number, issued, amount, status, dueText, no
             {issued && ` · ${issued}`}
           </span>
         </span>
-        <strong className="cos-p-invoice__amount cos-num">{amount}</strong>
+        <strong className="cos-p-invoice__amount cos-num cos-mono">{amount}</strong>
       </div>
       <InvoiceStatusPill status={status} dueText={dueText} />
       {note && <p className="cos-p-meta">{note}</p>}
@@ -167,7 +167,7 @@ export function InvoiceSummaryCard({ eyebrow, amount, status, dueText, descripti
   return (
     <section className={cn('cos-p-summary', className)} {...rest}>
       <span className="cos-p-meta">{eyebrow}</span>
-      <strong className="cos-p-summary__amount cos-num">{amount}</strong>
+      <strong className="cos-p-summary__amount cos-num cos-mono">{amount}</strong>
       <InvoiceStatusPill status={status} dueText={dueText} strong />
       {description && <p className="cos-p-meta cos-p-summary__desc">{description}</p>}
     </section>
@@ -270,12 +270,12 @@ export function TotalsCard({ rows, total, note, className, ...rest }: TotalsCard
       {rows.map((r, i) => (
         <div key={i} className="cos-p-qtotals__row">
           <span>{r.label}</span>
-          <span className="cos-num">{r.value}</span>
+          <span className="cos-num cos-mono">{r.value}</span>
         </div>
       ))}
       <div className="cos-p-qtotals__row cos-p-qtotals__total" aria-live="polite">
         <strong>{total.label}</strong>
-        <strong className="cos-num">{total.value}</strong>
+        <strong className="cos-num cos-mono">{total.value}</strong>
       </div>
       {note && <p className="cos-p-meta">{note}</p>}
     </div>
@@ -298,7 +298,7 @@ export const ProposalOptionCard = React.forwardRef<HTMLInputElement, ProposalOpt
         <strong>{title}</strong>
         {description && <span className="cos-p-meta">{description}</span>}
       </span>
-      <strong className="cos-num cos-p-option__price">{price}</strong>
+      <strong className="cos-num cos-mono cos-p-option__price">{price}</strong>
     </label>
   );
 });

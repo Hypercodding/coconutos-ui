@@ -166,7 +166,7 @@ export interface SignaturePadProps {
 
 /**
  * Type / Draw / Upload signature. Typed signatures preview in a script font at 32 px.
- * Drawing uses pointer events (finger, pen, mouse), stroke #14201B 2.5 px.
+ * Drawing uses pointer events (finger, pen, mouse), stroke #0B0B0A 2.5 px.
  */
 export function SignaturePad({ defaultName = '', modes = ['type', 'draw', 'upload'], onChange, className }: SignaturePadProps) {
   const [mode, setMode] = React.useState<SignatureMode>(modes[0] ?? 'type');
@@ -199,7 +199,7 @@ export function SignaturePad({ defaultName = '', modes = ['type', 'draw', 'uploa
       ctx.lineWidth = 2.5;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.strokeStyle = '#14201B';
+      ctx.strokeStyle = '#0B0B0A';
     }
     setHasInk(false);
   }, [mode]);

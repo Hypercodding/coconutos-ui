@@ -13,10 +13,10 @@ export default function Home() {
       <main id="main">
         <section className="hero">
           <div className="hero__text">
-            <p className="eyebrow">CoconutOS design system · v0.1</p>
+            <p className="eyebrow">Coconut OS design system · v0.1</p>
             <h1>Build the team app and the client portal from one kit.</h1>
             <p className="lead">
-              Tokens, formatting rules and 150 React components, copied from the CoconutOS design boards. Phone-first portal
+              Tokens, formatting rules and 150 React components, copied from the Coconut OS design boards. Phone-first portal
               pages, PKR-first money, 24-hour times, and accessibility built in.
             </p>
             <div className="hero__cta">
@@ -77,7 +77,7 @@ export default function Home() {
         </section>
       </main>
       <footer className="site-footer">
-        <span>Coconut UI · private to CoconutOS</span>
+        <span>Coconut UI · private to Coconut OS</span>
         <span className="footer-icons" aria-hidden="true"><Send /><Plus /><Download /></span>
       </footer>
     </>

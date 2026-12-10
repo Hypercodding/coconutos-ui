@@ -14,7 +14,7 @@
   border: 1.5px solid var(--cos-color-border-strong);
   border-radius: 5px;
   background: var(--cos-color-bg-surface);
-  color: #fff;
+  color: var(--cos-color-text-inverse);
   cursor: pointer;
 }
 .cos-checkbox--sm { width: 16px; height: 16px; border-radius: 4px; }
@@ -66,7 +66,7 @@
 .cos-switch:focus-visible { outline: 2px solid var(--cos-color-border-focus); outline-offset: 2px; }
 .cos-switch__thumb {
   display: block; width: 18px; height: 18px; border-radius: 999px;
-  background: #fff; box-shadow: var(--cos-shadow-thumb);
+  background: var(--cos-color-bg-surface); box-shadow: var(--cos-shadow-thumb);
   transition: transform var(--cos-motion-duration-fast) var(--cos-motion-ease-out);
 }
 .cos-switch__thumb[data-state='checked'] { transform: translateX(16px); }

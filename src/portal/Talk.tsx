@@ -33,7 +33,7 @@ function PersonAvatar({ name, kind, size = 28 }: { name: string; kind: PersonKin
   );
 }
 
-/** Comment with avatar, "Name · meta", body, nested replies (indented 38 px on #F6F7F5). Own comments get Edit / Delete. */
+/** Comment with avatar, "Name · meta", body, nested replies (indented 38 px on the subtle surface). Own comments get Edit / Delete. */
 export function CommentCard({ comment, onEdit, onDelete, className }: CommentCardProps) {
   const own = comment.kind === 'self';
   return (

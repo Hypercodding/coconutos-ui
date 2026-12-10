@@ -37,7 +37,12 @@ for (const [n, v] of Object.entries(tokens.zIndex)) add(`z-${k(n)}`, v);
 for (const [n, v] of Object.entries(tokens.breakpoint)) tw.push(`  --breakpoint-${k(n)}: ${v};`);
 
 const banner = '/* @coconutos/ui — generated from src/tokens/index.ts. Do not edit by hand. */\n';
-const tokensCss = `${banner}:root {\n${lines.join('\n')}\n}\n`;
+// Dark theme: opt in with data-theme="dark" on <html> or on a .cos-root, or follow the system with data-theme="system".
+const dark = Object.entries(tokens.colorDark).map(([n, v]) => `  --cos-color-${k(n)}: ${v};`).join('\n');
+const tokensCss =
+  `${banner}:root {\n${lines.join('\n')}\n}\n` +
+  `[data-theme='dark'] {\n  color-scheme: dark;\n${dark}\n}\n` +
+  `@media (prefers-color-scheme: dark) {\n  [data-theme='system'] {\n    color-scheme: dark;\n${dark.replace(/^ {2}/gm, '    ')}\n  }\n}\n`;
 writeFileSync(join(dist, 'tokens.css'), tokensCss);
 
 // Tailwind v4: `@import "tailwindcss"; @import "@coconutos/ui/tailwind.css";`

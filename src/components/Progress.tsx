@@ -24,7 +24,7 @@ export function Progress({ value, label, valueText, description, warnAt = 75, to
       {(label || valueText !== null) && (
         <div className="cos-progress__head">
           {label && <span>{label}</span>}
-          <strong className="cos-progress__value cos-num">{valueText ?? `${Math.round(value)}%`}</strong>
+          <strong className="cos-progress__value cos-num cos-mono">{valueText ?? `${Math.round(value)}%`}</strong>
         </div>
       )}
       <div

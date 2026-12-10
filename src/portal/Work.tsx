@@ -49,7 +49,7 @@ export function ActionCard({ title, meta, due, ctaLabel, ctaVariant = 'secondary
 
 // ---------------------------------------------------------------------------
 
-/** 8 px progress bar, palm fill on #EEF0EC. Read out as "42% done". */
+/** 8 px progress bar, ink fill on the muted track. Read out as "42% done". */
 export function PortalProgress({ value, label, showValue, className }: { value: number; label?: string; showValue?: boolean; className?: string }) {
   const v = Math.max(0, Math.min(100, Math.round(value)));
   const text = label ?? `${v}% done`;
@@ -59,7 +59,7 @@ export function PortalProgress({ value, label, showValue, className }: { value: 
         <div className="cos-p-progress__fill" style={{ width: `${v}%` }} />
       </div>
       {showValue && (
-        <strong className="cos-num" aria-hidden="true">
+        <strong className="cos-num cos-mono" aria-hidden="true">
           {text}
         </strong>
       )}
@@ -131,7 +131,7 @@ export function ProjectSummaryCard({ name, href, progress, status, summary, pm, 
         ) : (
           <strong className="cos-p-project__name">{name}</strong>
         )}
-        {progress != null ? <span className="cos-p-meta cos-num">{Math.round(progress)}% done</span> : status ? <span className="cos-p-project__status">{status}</span> : null}
+        {progress != null ? <span className="cos-p-meta cos-num cos-mono">{Math.round(progress)}% done</span> : status ? <span className="cos-p-project__status">{status}</span> : null}
       </div>
       {progress != null && <PortalProgress value={progress} />}
       {summary && <p className="cos-p-meta">{summary}</p>}

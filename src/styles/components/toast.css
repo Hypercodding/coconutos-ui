@@ -28,7 +28,7 @@
 .cos-toast__icon--error { color: var(--cos-color-toast-error); margin-top: 1px; }
 .cos-toast__spinner {
   flex: none; width: 14px; height: 14px; border-radius: 999px;
-  border: 2px solid var(--cos-color-text-muted); border-top-color: #fff;
+  border: 2px solid var(--cos-color-text-muted); border-top-color: var(--cos-color-bg-surface);
   animation: cos-spin 0.8s linear infinite;
 }
 .cos-toast__action {

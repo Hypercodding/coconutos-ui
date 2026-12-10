@@ -3,7 +3,7 @@
 .cos-calendar__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .cos-calendar__title { font-size: 14px; }
 .cos-calendar__nav, .cos-calendar__nav-spacer { width: 32px; height: 32px; flex: none; }
-.cos-calendar__nav { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--cos-color-border); border-radius: 8px; background: #fff; color: var(--cos-color-text); cursor: pointer; }
+.cos-calendar__nav { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--cos-color-border); border-radius: 8px; background: var(--cos-color-bg-surface); color: var(--cos-color-text); cursor: pointer; }
 .cos-calendar__nav svg { width: 14px; height: 14px; }
 [dir='rtl'] .cos-calendar__nav svg { transform: scaleX(-1); }
 .cos-calendar__nav:focus-visible { outline: 2px solid var(--cos-color-border-focus); outline-offset: 2px; }
@@ -12,7 +12,7 @@
 .cos-calendar__weekday { padding: 4px 0; text-align: center; font: 600 11px/16px var(--cos-font-sans); color: var(--cos-color-text-muted); }
 .cos-calendar__day {
   width: 100%; height: 36px; padding: 0; border: 1px solid transparent; border-radius: 8px;
-  background: #fff; color: var(--cos-color-text); font: 400 13px/1 var(--cos-font-sans); cursor: pointer;
+  background: var(--cos-color-bg-surface); color: var(--cos-color-text); font: 400 13px/1 var(--cos-font-sans); cursor: pointer;
 }
 .cos-range .cos-calendar__day { height: 34px; }
 .cos-calendar__day:hover { background: var(--cos-color-bg-hover); }
@@ -20,11 +20,11 @@
 .cos-calendar__day--outside { color: var(--cos-color-text-muted); }
 .cos-calendar__day--today { border-color: var(--cos-color-accent); font-weight: 600; }
 .cos-calendar__day--in-range { background: var(--cos-color-accent-soft); color: var(--cos-color-accent-hover); border-radius: 0; }
-.cos-calendar__day--selected, .cos-calendar__day--selected:hover { background: var(--cos-color-accent); color: #fff; font-weight: 600; border-color: transparent; }
+.cos-calendar__day--selected, .cos-calendar__day--selected:hover { background: var(--cos-color-accent); color: var(--cos-color-text-inverse); font-weight: 600; border-color: transparent; }
 .cos-calendar__day:disabled { color: var(--cos-color-text-subtle); background: transparent; cursor: not-allowed; }
 .cos-calendar__blank { height: 34px; }
 .cos-datepicker__quick { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid var(--cos-color-border-subtle); }
-.cos-quick-chip { height: 30px; padding: 0 10px; border: 1px solid var(--cos-color-border-strong); border-radius: 999px; background: #fff; color: var(--cos-color-text); font: 600 12px/1 var(--cos-font-sans); cursor: pointer; }
+.cos-quick-chip { height: 30px; padding: 0 10px; border: 1px solid var(--cos-color-border-strong); border-radius: 999px; background: var(--cos-color-bg-surface); color: var(--cos-color-text); font: 600 12px/1 var(--cos-font-sans); cursor: pointer; }
 .cos-quick-chip--on { border-color: var(--cos-color-accent); background: var(--cos-color-accent-soft); color: var(--cos-color-accent-hover); }
 .cos-quick-chip:focus-visible { outline: 2px solid var(--cos-color-border-focus); outline-offset: 2px; }
 

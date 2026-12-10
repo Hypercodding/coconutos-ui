@@ -618,7 +618,7 @@ function Reports() {
                       <li key={name}>
                         <button type="button" className="tu-star" aria-pressed={on} aria-label={on ? `Remove ${name} from saved` : `Save ${name}`}
                           onClick={() => setStars((s) => { const n = new Set(s); if (n.has(name)) n.delete(name); else n.add(name); return n; })}>
-                          <Star aria-hidden="true" fill={on ? '#B45309' : 'none'} color={on ? '#B45309' : '#55605A'} />
+                          <Star aria-hidden="true" fill={on ? '#9A5B06' : 'none'} color={on ? '#9A5B06' : '#6B6A64'} />
                         </button>
                         <div className="tu-cell tu-grow">
                           <a href="#" onClick={(e) => { e.preventDefault(); toast.success(`${name} opens with your ${ownerish ? 'whole-business' : role} totals.`); }}>{name}</a>
@@ -740,7 +740,7 @@ function SettingsGeneral() {
   const { role } = useTeam();
   const toast = useToast();
   const [sub, setSub] = useState('');
-  const [color, setColor] = useState('#3F6212');
+  const [color, setColor] = useState('#0B0B0A');
   return (
     <>
       <PageHeader eyebrow="Settings / Workspace" title="General" description="Your company details appear on quotes, contracts, invoices and the client portal." actions={<SaveBar />} />

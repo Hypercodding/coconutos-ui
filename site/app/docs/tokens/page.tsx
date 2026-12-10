@@ -53,7 +53,7 @@ export default function TokensPage() {
       </details>
 
       <h2 id="type">Type</h2>
-      <p className="muted">Space Grotesk for headings and numbers, Inter for everything else.</p>
+      <p className="muted">Geist for words, Geist Mono for every computed number. Fallbacks: Inter and JetBrains Mono.</p>
       <div className="type-scale">
         {Object.entries(text).map(([k, t]) => (
           <div key={k} className="type-row">
