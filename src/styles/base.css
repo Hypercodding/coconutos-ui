@@ -8,6 +8,8 @@
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
+/* Brand icons: 1.5 px stroke, round joins. Small glyphs set their own weight. */
+:where(.cos-root) svg.lucide { stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 .cos-root *,
 .cos-root *::before,
 .cos-root *::after,
