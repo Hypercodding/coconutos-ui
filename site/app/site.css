@@ -38,7 +38,6 @@ body {
 .site-nav { display: flex; gap: 4px; flex: 1; overflow-x: auto; }
 .site-nav a { padding: 6px 10px; border-radius: var(--cos-radius-control); color: var(--cos-color-text-secondary); text-decoration: none; font-weight: 500; font-size: 14px; white-space: nowrap; }
 .site-nav a:hover, .site-nav a[aria-current] { background: var(--cos-color-bg-muted); color: var(--cos-color-text); }
-.site-gh { margin-inline-start: auto; font-weight: 600; font-size: 14px; text-decoration: none; color: var(--cos-color-text); }
 
 /* Docs layout */
 .docs { max-width: var(--site-max); margin: 0 auto; display: grid; grid-template-columns: var(--site-side) minmax(0, 1fr); }

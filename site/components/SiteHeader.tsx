@@ -29,9 +29,6 @@ export function SiteHeader({ current }: { current?: string }) {
             </Link>
           ))}
         </nav>
-        <a className="site-gh" href="https://github.com/Hypercodding/coconutos-ui">
-          GitHub
-        </a>
       </div>
     </header>
   );
