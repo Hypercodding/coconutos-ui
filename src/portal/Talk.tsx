@@ -142,7 +142,7 @@ export interface MessageBubbleProps extends React.HTMLAttributes<HTMLDivElement>
   attachment?: React.ReactNode;
 }
 
-/** Chat bubble: max 82 % wide. Mine on the end side (palm tint), theirs on the start side (white). */
+/** Chat bubble: max 82 % wide. Mine on the end side (soft tint), theirs on the start side (white). */
 export function MessageBubble({ side, sender, time, attachment, className, children, ...rest }: MessageBubbleProps) {
   return (
     <div className={cn('cos-p-msg', `cos-p-msg--${side}`, className)} {...rest}>

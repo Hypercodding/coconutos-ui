@@ -52,7 +52,7 @@ export interface InvoiceTotalsProps extends React.HTMLAttributes<HTMLDivElement>
   size?: 'phone' | 'desktop';
 }
 
-/** "To pay PKR 225,000 · Being checked PKR 38,000". Space Grotesk 20 (phone) / 22 (desktop). */
+/** "To pay PKR 225,000 · Being checked PKR 38,000". Geist 20 (phone) / 22 (desktop). */
 export function InvoiceTotals({ items, size = 'phone', className, ...rest }: InvoiceTotalsProps) {
   return (
     <div className={cn('cos-p-totals', size === 'desktop' && 'cos-p-totals--lg', className)} {...rest}>
@@ -162,7 +162,7 @@ export interface InvoiceSummaryCardProps extends React.HTMLAttributes<HTMLElemen
   description?: React.ReactNode;
 }
 
-/** Pay page hero: radius 16, padding 20, amount 32 px 700 Space Grotesk, 700-weight pill. */
+/** Pay page hero: radius 16, padding 20, amount 32 px 700 Geist, 700-weight pill. */
 export function InvoiceSummaryCard({ eyebrow, amount, status, dueText, description, className, ...rest }: InvoiceSummaryCardProps) {
   return (
     <section className={cn('cos-p-summary', className)} {...rest}>
@@ -263,7 +263,7 @@ export interface TotalsCardProps extends React.HTMLAttributes<HTMLDivElement> {
   note?: React.ReactNode;
 }
 
-/** Quote totals: subtotal and tax rows, total in Space Grotesk 20 px above a divider. */
+/** Quote totals: subtotal and tax rows, total in Geist 20 px above a divider. */
 export function TotalsCard({ rows, total, note, className, ...rest }: TotalsCardProps) {
   return (
     <div className={cn('cos-p-card cos-p-qtotals', className)} {...rest}>
@@ -289,7 +289,7 @@ export interface ProposalOptionCardProps extends Omit<React.InputHTMLAttributes<
   price: string;
 }
 
-/** Optional add-on in a quote: checkbox card. Selected gets the 2 px palm border, like RadioCard. */
+/** Optional add-on in a quote: checkbox card. Selected gets the 2 px ink border, like RadioCard. */
 export const ProposalOptionCard = React.forwardRef<HTMLInputElement, ProposalOptionCardProps>(function ProposalOptionCard({ title, description, price, className, ...rest }, ref) {
   return (
     <label className={cn('cos-p-option', className)}>

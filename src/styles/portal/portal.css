@@ -14,6 +14,12 @@
 /* Brand */
 .cos-p-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .cos-p-logo { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border-radius: 9px; background: var(--cos-color-bg-inverse); color: var(--cos-color-text-inverse); font: 700 16px/1 var(--cos-font-display); object-fit: cover; }
+.cos-p-doc { display: flex; flex-direction: column; gap: 12px; }
+.cos-p-doc__band { display: block; height: 4px; border-radius: 999px; background: var(--cos-color-bg-inverse); }
+.cos-p-doc__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.cos-p-doc__brand { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; }
+.cos-p-doc__title { display: inline-flex; align-items: baseline; gap: 8px; font: 600 20px/1.2 var(--cos-font-display); }
+.cos-p-doc__title .cos-mono { font-size: 13px; font-weight: 500; color: var(--cos-color-text-muted); }
 .cos-p-logo--lg { width: 34px; height: 34px; border-radius: 10px; font-size: 17px; }
 .cos-p-brand__text { display: flex; flex-direction: column; min-width: 0; }
 .cos-p-brand__text strong { font-size: 15px; line-height: 20px; }
@@ -241,7 +247,7 @@ a.cos-p-project__name:hover { text-decoration: underline; }
 /* Pay */
 .cos-p-paycard { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; box-sizing: border-box; padding: 14px 16px; border-radius: 12px; background: var(--cos-color-primary); color: var(--cos-color-primary-text) !important; text-decoration: none; }
 .cos-p-paycard strong { font-size: 16px; }
-.cos-p-paycard__sub { font-size: 13px; color: var(--cos-palette-grey700); }
+.cos-p-paycard__sub { font-size: 13px; color: var(--cos-color-primary-text); }
 .cos-p-paycard svg { width: 20px; height: 20px; flex: none; }
 [dir='rtl'] .cos-p-paycard svg { transform: scaleX(-1); }
 .cos-p-paycard:hover { background: var(--cos-color-primary-hover); }
@@ -379,7 +385,7 @@ a.cos-p-project__name:hover { text-decoration: underline; }
 .cos-p-ask__field:focus-within { border-color: var(--cos-color-ai); box-shadow: inset 0 0 0 1px var(--cos-color-ai); }
 .cos-p-ask__field input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 400 15px/1 var(--cos-font-sans); color: var(--cos-color-text); }
 .cos-p-ask--desktop .cos-p-ask__field input { font-size: 14px; }
-.cos-p-ask__btn { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 36px; height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--cos-color-ai); color: #FFFFFF; font: 600 13px/1 var(--cos-font-sans); cursor: pointer; }
+.cos-p-ask__btn { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 36px; height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--cos-color-ai); color: var(--cos-color-ai-text); font: 600 13px/1 var(--cos-font-sans); cursor: pointer; }
 .cos-p-ask--desktop .cos-p-ask__btn { height: 30px; border-radius: 6px; }
 .cos-p-ask__btn svg { width: 18px; height: 18px; }
 .cos-p-ask__btn:focus-visible, .cos-p-ask__chip:focus-visible { outline: 2px solid var(--cos-color-ai); outline-offset: 2px; }

@@ -42,4 +42,4 @@
 .cos-toast__close svg { width: 14px; height: 14px; }
 .cos-toast__action:focus-visible, .cos-toast__close:focus-visible { outline: 2px solid var(--cos-color-toast-action); outline-offset: 1px; }
 .cos-toast__timer { position: absolute; inset-inline: 0; bottom: 0; height: 3px; background: var(--cos-color-toast-track); }
-.cos-toast__timer > span { display: block; height: 100%; background: var(--cos-color-toast-action); transition: width 200ms linear; }
+.cos-toast__timer > span { display: block; height: 100%; background: var(--cos-color-toast-action); transition: width 220ms linear; }

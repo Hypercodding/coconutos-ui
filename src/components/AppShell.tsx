@@ -208,7 +208,7 @@ export interface PageHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   actions?: React.ReactNode;
 }
 
-/** Page title row: 28 px Space Grotesk title, actions on the right, wraps on narrow screens. */
+/** Page title row: 28 px Geist title, actions on the right, wraps on narrow screens. */
 export function PageHeader({ title, description, eyebrow, back, actions, className, ...rest }: PageHeaderProps) {
   return (
     <div className={cn('cos-page-header', className)} {...rest}>

@@ -14,6 +14,7 @@ import {
   CommentCard,
   Composer,
   CopyRow,
+  DocumentHeader,
   FilterPills,
   InvoiceCard,
   InvoiceSummaryCard,
@@ -33,6 +34,8 @@ import {
   TotalsCard,
   invoiceStatusLabel,
   portalNav,
+  agencyColor,
+  textOnAgencyColor,
 } from '../src/portal';
 
 const brand = { name: 'Coconut Studio' };
@@ -226,5 +229,39 @@ describe('Talk', () => {
     const { container } = renderUI(<PortalStatusPage tone="warning" title="This link has expired" primary={<button type="button">Send me a new link</button>} />);
     expect(screen.getByRole('heading', { name: 'This link has expired' })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe('agency colour', () => {
+  it('only accepts #RRGGBB', () => {
+    expect(agencyColor('#1e3a5f')).toBe('#1E3A5F');
+    expect(agencyColor('navy')).toBeUndefined();
+    expect(agencyColor('#fff')).toBeUndefined();
+  });
+
+  it('picks ink or white for the letter, whichever reads better', () => {
+    expect(textOnAgencyColor('#F2C94C')).toBe('#0B0B0A');
+    expect(textOnAgencyColor('#1E3A5F')).toBe('#FFFFFF');
+  });
+
+  it('colours the letter tile and the document band, and nothing else', () => {
+    const tinted = { name: 'Coconut Studio', color: '#8B1E3F' };
+    const { container } = renderUI(
+      <PortalShell brand={tinted} clientName="Al Noor Dental" user={admin} nav={portalNav((k) => `/${k}`)} active="home">
+        <DocumentHeader brand={tinted} title="Invoice" number="INV-0142" meta="Issued 1 Dec 2026" />
+        <button type="button">Pay invoice</button>
+        <a href="/x">Open project</a>
+      </PortalShell>,
+    );
+    const colored = Array.from(container.querySelectorAll<HTMLElement>('[style]')).filter((el) => /139, 30, 63|8b1e3f/i.test(el.getAttribute('style') ?? ''));
+    expect(colored.length).toBeGreaterThan(0);
+    for (const el of colored) expect(el.matches('.cos-p-logo, .cos-p-doc__band')).toBe(true);
+    for (const el of container.querySelectorAll('button, a')) expect(el.getAttribute('style') ?? '').not.toMatch(/139, 30, 63|8b1e3f/i);
+  });
+
+  it('falls back to ink when no colour is set', () => {
+    const { container } = renderUI(<DocumentHeader brand={brand} title="Quote" number="Q-0031" />);
+    expect(container.querySelector('.cos-p-doc__band')?.getAttribute('style')).toBeNull();
+    expect(screen.getByText('Q-0031')).toBeTruthy();
   });
 });

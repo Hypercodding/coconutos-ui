@@ -64,6 +64,12 @@ export const palette = {
   violet200: '#D9C8FB',
   violet700: '#6D28D9',
   violet800: '#5B21B6',
+  // Dark theme AI
+  violet300Dark: '#B69CF6',
+  violet200Dark: '#C4B0F8',
+  violet900Dark: '#251D38',
+  violet950Dark: '#1C1727',
+  violet800Dark: '#3D2F63',
 
   whatsapp: '#25D366',
   whatsappBg: '#EFEAE2',
@@ -140,6 +146,7 @@ export const color = {
   aiSoft: p.violet100,
   aiSurface: p.violet50,
   aiBorder: p.violet200,
+  aiText: p.white,
 
   // Toast / snackbar
   toastBg: p.ink,
@@ -211,6 +218,17 @@ export const colorDark = {
   chart1: p.paper,
   chart2: p.grey500,
   chart3: p.grey700,
+  signalSoft: 'rgba(200, 240, 74, 0.14)',
+  signalBorder: 'rgba(200, 240, 74, 0.32)',
+  dangerHover: p.red50,
+  ai: p.violet300Dark,
+  aiHover: p.violet200Dark,
+  aiSoft: p.violet900Dark,
+  aiSurface: p.violet950Dark,
+  aiBorder: p.violet800Dark,
+  aiText: p.ink,
+  whatsappBg: p.grey900,
+  whatsappOut: '#1F3A2A',
 } as const satisfies Partial<Record<keyof typeof color, string>>;
 
 export const font = {

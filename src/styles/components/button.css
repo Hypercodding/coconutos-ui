@@ -52,7 +52,7 @@
 .cos-btn--soft:hover { background: var(--cos-palette-grey200); }
 .cos-btn--dashed { background: var(--cos-color-bg-surface); color: var(--cos-color-text); border: 1px dashed var(--cos-color-border-strong); }
 .cos-btn--dashed:hover { border-color: var(--cos-color-border-hover); }
-.cos-btn--ai-solid { background: var(--cos-color-ai); color: #FFFFFF; }
+.cos-btn--ai-solid { background: var(--cos-color-ai); color: var(--cos-color-ai-text); }
 .cos-btn--ai-solid:hover { background: var(--cos-color-ai-hover); }
 .cos-btn--ai { background: var(--cos-color-ai-soft); color: var(--cos-color-ai); border-color: var(--cos-color-ai-border); }
 .cos-btn--ai:hover { border-color: var(--cos-color-ai); }

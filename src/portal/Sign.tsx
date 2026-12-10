@@ -139,7 +139,7 @@ export interface TapToSignProps extends React.ButtonHTMLAttributes<HTMLButtonEle
   signature?: React.ReactNode;
 }
 
-/** 64 px dashed palm field in the contract that opens the SignaturePad. */
+/** 64 px dashed field in the contract that opens the SignaturePad. */
 export const TapToSign = React.forwardRef<HTMLButtonElement, TapToSignProps>(function TapToSign({ signature, className, children = 'Tap to sign', ...rest }, ref) {
   return (
     <button ref={ref} type="button" className={cn('cos-p-taptosign', signature != null && 'cos-p-taptosign--signed', className)} {...rest}>
@@ -322,7 +322,7 @@ export interface RadioCardGroupProps<V extends string> {
   className?: string;
 }
 
-/** Phone radio cards (48 px min, selected = 2 px palm border). Decline reasons, payment method. */
+/** Phone radio cards (48 px min, selected = 2 px ink border). Decline reasons, payment method. */
 export function RadioCardGroup<V extends string>({ legend, hideLegend, name, options, value, onChange, className }: RadioCardGroupProps<V>) {
   const auto = React.useId();
   return (

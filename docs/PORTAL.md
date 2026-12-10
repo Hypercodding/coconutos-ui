@@ -98,3 +98,12 @@ Magic-link sign-in: identifier field (email or WhatsApp number) → **Send me a 
 ## RTL
 
 Pass `dir="rtl"` and `lang="ur"` to `CoconutProvider` for Urdu. Back chevrons and the card-pay arrow flip; spacing uses logical properties. The design doesn't draw a full RTL portal, so check new screens in Storybook with the **Direction** toolbar switch.
+
+## Agency colour
+
+The portal leads with the agency's logo. Its colour (`brand.color`, `#RRGGBB`) shows in two places only:
+
+- behind the letter tile when there is no logo (`BrandMark`), with ink or white text, whichever reads better
+- the band on `DocumentHeader` (invoices, quotes, contracts, receipts) and the matching band in emails
+
+Buttons, links, selected states, focus rings, status, progress, charts and AI keep Coconut OS colours, so every portal stays readable whatever colour an agency picks. The "Powered by Coconut OS" footer stays grey and ink. A test checks that the colour never reaches a button or link.

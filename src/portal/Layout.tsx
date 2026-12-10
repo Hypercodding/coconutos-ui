@@ -18,6 +18,35 @@ export interface PortalBrand {
   initial?: string;
   /** Optional logo image. Replaces the letter tile. */
   logoSrc?: string;
+  /**
+   * The agency's colour, as #RRGGBB. It shows in two places only: behind the letter tile (when there is no logo)
+   * and as the band on DocumentHeader (invoices, quotes, contracts, receipts). Buttons, links, selected states,
+   * status, progress, charts and AI keep Coconut OS colours so every portal stays readable.
+   */
+  color?: string;
+}
+
+const HEX = /^#[0-9a-f]{6}$/i;
+
+/** The agency colour if it is a valid #RRGGBB, else undefined. */
+export function agencyColor(color?: string): string | undefined {
+  return color && HEX.test(color) ? color.toUpperCase() : undefined;
+}
+
+function luminance(hex: string): number {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!;
+}
+
+/** Contrast ratio between two #RRGGBB colours. */
+export function contrastRatio(a: string, b: string): number {
+  const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m) as [number, number];
+  return (x + 0.05) / (y + 0.05);
+}
+
+/** Ink or white, whichever reads better on the agency colour. */
+export function textOnAgencyColor(color: string): '#0B0B0A' | '#FFFFFF' {
+  return contrastRatio(color, '#0B0B0A') >= contrastRatio(color, '#FFFFFF') ? '#0B0B0A' : '#FFFFFF';
 }
 
 export interface PortalUser {
@@ -48,10 +77,42 @@ export function portalNav(href: (key: string) => string): PortalNavItem[] {
 
 export function BrandMark({ brand, size = 32 }: { brand: PortalBrand; size?: 32 | 34 }) {
   if (brand.logoSrc) return <img className="cos-p-logo" src={brand.logoSrc} alt="" width={size} height={size} style={{ borderRadius: size === 34 ? 10 : 9 }} />;
+  const tint = agencyColor(brand.color);
   return (
-    <span className={cn('cos-p-logo', size === 34 && 'cos-p-logo--lg')} aria-hidden="true">
+    <span className={cn('cos-p-logo', size === 34 && 'cos-p-logo--lg')} aria-hidden="true" style={tint ? { background: tint, color: textOnAgencyColor(tint) } : undefined}>
       {brand.initial ?? brand.name.charAt(0).toUpperCase()}
     </span>
+  );
+}
+
+export interface DocumentHeaderProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
+  brand: PortalBrand;
+  /** "Invoice", "Quote", "Contract", "Receipt" */
+  title: React.ReactNode;
+  /** "INV-0142" */
+  number?: string;
+  /** "Issued 1 Dec 2026 · due 15 Dec 2026" */
+  meta?: React.ReactNode;
+}
+
+/** Header of a document the agency sends (invoice, quote, contract, receipt). The band carries the agency colour; ink when none is set. */
+export function DocumentHeader({ brand, title, number, meta, className, ...rest }: DocumentHeaderProps) {
+  const tint = agencyColor(brand.color);
+  return (
+    <header className={cn('cos-p-doc', className)} {...rest}>
+      <span className="cos-p-doc__band" aria-hidden="true" style={tint ? { background: tint } : undefined} />
+      <div className="cos-p-doc__row">
+        <span className="cos-p-doc__brand">
+          <BrandMark brand={brand} />
+          <strong>{brand.name}</strong>
+        </span>
+        <span className="cos-p-doc__title">
+          <strong>{title}</strong>
+          {number && <span className="cos-mono">{number}</span>}
+        </span>
+      </div>
+      {meta && <p className="cos-p-meta">{meta}</p>}
+    </header>
   );
 }
 
@@ -226,7 +287,7 @@ export interface PortalPageHeaderProps extends Omit<React.HTMLAttributes<HTMLDiv
   description?: React.ReactNode;
 }
 
-/** Page title: 24 px on phone, 28 px on desktop, Space Grotesk. */
+/** Page title: 24 px on phone, 28 px on desktop, Geist. */
 export function PortalPageHeader({ title, aside, back, eyebrow, description, className, ...rest }: PortalPageHeaderProps) {
   return (
     <div className={cn('cos-p-title', className)} {...rest}>
