@@ -122,9 +122,11 @@
 .cos-page-header__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 @media (max-width: 1023px) {
-  .cos-shell__sidebar { position: fixed; inset-block: 0; inset-inline-start: 0; transform: translateX(-100%); transition: transform var(--cos-motion-duration-slow) var(--cos-motion-ease-out); box-shadow: var(--cos-shadow-lg); }
+  /* As a drawer the menu sits over the top bar, so its header (workspace, close, back) shows. */
+  .cos-shell__sidebar { position: fixed; inset-block: 0; inset-inline-start: 0; z-index: var(--cos-z-drawer); transform: translateX(-100%); transition: transform var(--cos-motion-duration-slow) var(--cos-motion-ease-out); box-shadow: var(--cos-shadow-lg); }
   [dir='rtl'] .cos-shell__sidebar { transform: translateX(100%); }
   .cos-shell--nav-open .cos-shell__sidebar { transform: none; }
+  .cos-shell__scrim { z-index: calc(var(--cos-z-drawer) - 1); }
   .cos-sidebar__close { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0; border-radius: 8px; background: transparent; color: var(--cos-color-text-muted); cursor: pointer; }
   .cos-sidebar__toggle, .cos-sidebar__expand { display: none; }
   .cos-sidebar__close svg { width: 18px; height: 18px; }
