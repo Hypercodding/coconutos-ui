@@ -17,7 +17,7 @@ describe('tokens', () => {
     expect(color.ai).toBe(palette.violet700);
     expect(tokens.font.sans.startsWith('Geist')).toBe(true);
     expect(tokens.font.mono.startsWith("'Geist Mono'")).toBe(true);
-    expect(tokens.size.sidebar).toBe('240px');
+    expect(tokens.size.sidebar).toBe('248px');
     expect(tokens.size.content).toBe('1280px');
   });
   it('maps names to CSS variables', () => {

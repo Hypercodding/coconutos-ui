@@ -29,6 +29,7 @@ import {
   Sidebar,
   TopBar,
   PageHeader,
+  SidebarAccount,
   navForRole,
 } from '../src';
 
@@ -262,6 +263,51 @@ describe('App shell', () => {
     expect(container.querySelector('.cos-shell--nav-open')).not.toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Close menu' }));
     await waitFor(() => expect(container.querySelector('.cos-shell--nav-open')).toBeNull());
+  });
+  it('folds to the icon rail from the button and from Cmd+\\', async () => {
+    const onCollapsedChange = vi.fn();
+    const groups = [{ label: 'Work', items: [{ key: 'deals', label: 'Deals', href: '/deals', count: 3 }] }];
+    const { container } = renderUI(
+      <AppShell onCollapsedChange={onCollapsedChange} sidebar={<Sidebar groups={groups} footer={<SidebarAccount initials="MH" name="Muhammad" detail="Owner" />} />} topbar={<TopBar />}>
+        x
+      </AppShell>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Collapse menu' }));
+    expect(container.querySelector('.cos-sidebar--collapsed')).not.toBeNull();
+    expect(onCollapsedChange).toHaveBeenLastCalledWith(true);
+    // The label stays in the link for screen readers on the rail.
+    expect(screen.getByRole('link', { name: /Deals/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Your account: Muhammad, Owner' })).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: '\\', metaKey: true });
+    expect(container.querySelector('.cos-sidebar--collapsed')).toBeNull();
+    expect(onCollapsedChange).toHaveBeenLastCalledWith(false);
+    fireEvent.keyDown(window, { key: '\\', ctrlKey: true, shiftKey: true });
+    expect(container.querySelector('.cos-sidebar--collapsed')).toBeNull();
+  });
+  it('starts folded when asked and never folds a fixed menu', () => {
+    const { container } = renderUI(
+      <AppShell defaultCollapsed sidebar={<Sidebar collapsible={false} label="Settings" groups={[]} />} topbar={<TopBar />}>
+        x
+      </AppShell>,
+    );
+    expect(container.querySelector('.cos-shell--collapsed')).not.toBeNull();
+    expect(container.querySelector('.cos-sidebar--collapsed')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Collapse menu' })).toBeNull();
+    expect(screen.getByRole('navigation', { name: 'Settings' })).toBeInTheDocument();
+  });
+  it('keeps unbuilt modules in a closed Coming soon group', async () => {
+    const { container } = renderUI(
+      <AppShell sidebar={<Sidebar groups={[]} soon={[{ key: 'invoices', label: 'Invoices' }, { key: 'payroll', label: 'Payroll' }]} />} topbar={<TopBar />}>
+        x
+      </AppShell>,
+    );
+    const toggle = screen.getByRole('button', { name: /Coming soon/ });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByText('Payroll')).toBeNull();
+    await userEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByText('Payroll')).toBeInTheDocument();
+    expect(await axe(container)).toHaveNoViolations();
   });
 });
 

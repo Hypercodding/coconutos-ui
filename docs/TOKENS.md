@@ -228,9 +228,9 @@ Cards have a border and no shadow. `md` is for menus, popovers and dialogs.
 | `controlTouch` | `--cos-size-control-touch` | `48px` |
 | `rowCompact` | `--cos-size-row-compact` | `40px` |
 | `row` | `--cos-size-row` | `48px` |
-| `sidebar` | `--cos-size-sidebar` | `240px` |
+| `sidebar` | `--cos-size-sidebar` | `248px` |
 | `sidebarCollapsed` | `--cos-size-sidebar-collapsed` | `64px` |
-| `topbar` | `--cos-size-topbar` | `72px` |
+| `topbar` | `--cos-size-topbar` | `56px` |
 | `content` | `--cos-size-content` | `1280px` |
 | `website` | `--cos-size-website` | `1240px` |
 | `readingMeasure` | `--cos-size-reading-measure` | `72ch` |
