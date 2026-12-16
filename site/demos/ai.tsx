@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { AIDraftCard, AILabel, ChatBubble, SourceChip, SourceList, type AIDraftState } from '@coconutos/ui';
+import { AIDraftCard, AILabel, ChatBubble, SourceChip, type AIDraftState } from '@coconutos/ui';
 
 export default function AIDemo() {
   const [state, setState] = useState<AIDraftState>('ready');
@@ -15,7 +15,7 @@ export default function AIDemo() {
         refinements={['Shorter', 'More formal', 'In Urdu']}
         onRefine={() => { setState('generating'); setTimeout(() => setState('ready'), 1200); }}
         onStop={() => setState('ready')}
-        sources={<SourceList><SourceChip type="Invoice" label="INV-0149" href="#" /><SourceChip type="Client" label="Crescent Clinics" href="#" /></SourceList>}
+        sources={<><SourceChip type="Invoice" label="INV-0149" href="#" /><SourceChip type="Client" label="Crescent Clinics" href="#" /></>}
       />
       <ChatBubble role="user">What does Crescent Clinics owe us?</ChatBubble>
       <ChatBubble role="ai" eyebrow="AI answer">

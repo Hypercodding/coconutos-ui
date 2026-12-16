@@ -3,10 +3,21 @@ import { color, colorVar, kebab, palette, tokens } from '../src/tokens';
 
 describe('tokens', () => {
   it('keeps the brand rules', () => {
-    expect(color.primary).toBe('#121A16');
-    expect(color.accent).toBe('#3F6212');
+    // Brand book v1: ink, paper, chartreuse signal. Chartreuse fills carry ink text.
+    expect(palette.ink).toBe('#0B0B0A');
+    expect(palette.paper).toBe('#FAFAF7');
+    expect(palette.signal).toBe('#C8F04A');
+    expect(color.primary).toBe(palette.signal);
+    expect(color.primaryText).toBe(palette.ink);
+    expect(color.text).toBe(palette.ink);
+    expect(color.bgPage).toBe(palette.paper);
+    // Chartreuse is never text: no text token may use it.
+    for (const [k, v] of Object.entries(color)) if (k.startsWith('text')) expect(v).not.toBe(palette.signal);
+    // Violet stays reserved for AI.
     expect(color.ai).toBe(palette.violet700);
-    expect(tokens.size.sidebar).toBe('240px');
+    expect(tokens.font.sans.startsWith('Geist')).toBe(true);
+    expect(tokens.font.mono.startsWith("'Geist Mono'")).toBe(true);
+    expect(tokens.size.sidebar).toBe('248px');
     expect(tokens.size.content).toBe('1280px');
   });
   it('maps names to CSS variables', () => {

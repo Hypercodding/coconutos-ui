@@ -7,7 +7,7 @@ const GROUPS: Array<{ title: string; match: RegExp; note?: string }> = [
   { title: 'Text', match: /^text/ },
   { title: 'Surfaces', match: /^bg/ },
   { title: 'Borders', match: /^border/ },
-  { title: 'Brand and progress', match: /^accent|^primary/, note: 'Palm green means money in, progress and selection. The primary button is near-black.' },
+  { title: 'Brand and progress', match: /^accent|^primary|^signal/, note: 'Chartreuse is a fill for the one primary action and for live or selected markers. Text on it is always ink. Links, progress and selected tabs are ink.' },
   { title: 'Status', match: /^(success|warning|danger|info)/ },
   { title: 'AI', match: /^ai/, note: 'Violet only ever means AI wrote it.' },
 ];
@@ -53,7 +53,7 @@ export default function TokensPage() {
       </details>
 
       <h2 id="type">Type</h2>
-      <p className="muted">Space Grotesk for headings and numbers, Inter for everything else.</p>
+      <p className="muted">Geist for words, Geist Mono for every computed number. Fallbacks: Inter and JetBrains Mono.</p>
       <div className="type-scale">
         {Object.entries(text).map(([k, t]) => (
           <div key={k} className="type-row">

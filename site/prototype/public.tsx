@@ -146,7 +146,7 @@ export function Quote({ state }: { state: '' | 'old' | 'accepted' | 'declined' }
   return (
     <PublicPage header={header}>
       {state === 'old' && <StatusStrip tone="info" lead="This is version 1. There is a newer version." action={<a href="#/quote">See version 2</a>} />}
-      <PortalPageHeader eyebrow={`Quote Q-0087 · version ${state === 'old' ? 1 : 2} · for Margalla Properties`} title="Website redesign" description={<span style={{ color: '#B45309', fontWeight: 600 }}>Valid until 15 Dec 2026</span>} />
+      <PortalPageHeader eyebrow={`Quote Q-0087 · version ${state === 'old' ? 1 : 2} · for Margalla Properties`} title="Website redesign" description={<span style={{ color: 'var(--cos-color-warning)', fontWeight: 600 }}>Valid until 15 Dec 2026</span>} />
       <PortalSection title="Overview"><p className="cos-p-meta" style={{ margin: 0 }}>A faster site for 140 listings with search, enquiry forms that reach WhatsApp, and an editor your team can use.</p></PortalSection>
       <PortalSection title="Timeline"><LineItems valueStyle="muted" items={[{ label: 'Research and sitemap', value: '2 weeks' }, { label: 'Design', value: '3 weeks' }, { label: 'Build and launch', value: '5 weeks' }]} /></PortalSection>
       <PortalSection title="What is included"><LineItems items={[{ label: 'UX research and sitemap', value: '250,000' }, { label: 'UI design, 12 page templates', value: '420,000' }, { label: 'Next.js build and content editor', value: '900,000' }, { label: 'Search set-up', value: '130,000' }]} /></PortalSection>

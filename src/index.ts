@@ -1,5 +1,5 @@
 /**
- * @coconutos/ui — CoconutOS design system.
+ * @coconutos/ui — Coconut OS design system.
  *
  *   import '@coconutos/ui/styles.css';
  *   import { CoconutProvider, Button } from '@coconutos/ui';
@@ -7,6 +7,7 @@
  *   import { formatMoney } from '@coconutos/ui/format';   // server-safe
  *   import { tokens } from '@coconutos/ui/tokens';        // server-safe
  */
+export * from './brand';
 export * from './components/AI';
 export * from './components/Alert';
 export * from './components/AppShell';
@@ -43,4 +44,5 @@ export * from './components/VisuallyHidden';
 export * from './lib/format';
 export { cn } from './lib/cn';
 export { tokens, colorVar } from './tokens';
+export { colorDark } from './tokens';
 export type { Tokens, ColorToken, SpaceToken, RadiusToken } from './tokens';

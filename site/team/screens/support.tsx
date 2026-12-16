@@ -6,6 +6,7 @@ import {
   Menu, MenuItem, PageHeader, Progress, SearchInput, SegmentedControl, Select, Sheet, Switch, TableToolbar, Textarea, useToast,
   type Role, type Tone,
 } from '@coconutos/ui';
+import { DocumentHeader, agencyColor, contrastRatio, textOnAgencyColor } from '@coconutos/ui/portal';
 import type { TeamRoutes } from '../App';
 import { NoAccess, ReadOnlyNote, TeamShell } from '../Shell';
 import { useTeam } from '../store';
@@ -618,7 +619,7 @@ function Reports() {
                       <li key={name}>
                         <button type="button" className="tu-star" aria-pressed={on} aria-label={on ? `Remove ${name} from saved` : `Save ${name}`}
                           onClick={() => setStars((s) => { const n = new Set(s); if (n.has(name)) n.delete(name); else n.add(name); return n; })}>
-                          <Star aria-hidden="true" fill={on ? '#B45309' : 'none'} color={on ? '#B45309' : '#55605A'} />
+                          <Star aria-hidden="true" fill={on ? 'var(--cos-color-text)' : 'none'} color={on ? 'var(--cos-color-text)' : 'var(--cos-color-text-muted)'} />
                         </button>
                         <div className="tu-cell tu-grow">
                           <a href="#" onClick={(e) => { e.preventDefault(); toast.success(`${name} opens with your ${ownerish ? 'whole-business' : role} totals.`); }}>{name}</a>
@@ -740,7 +741,8 @@ function SettingsGeneral() {
   const { role } = useTeam();
   const toast = useToast();
   const [sub, setSub] = useState('');
-  const [color, setColor] = useState('#3F6212');
+  const [color, setColor] = useState('#1E3A5F');
+  const tint = agencyColor(color);
   return (
     <>
       <PageHeader eyebrow="Settings / Workspace" title="General" description="Your company details appear on quotes, contracts, invoices and the client portal." actions={<SaveBar />} />
@@ -761,18 +763,27 @@ function SettingsGeneral() {
       </Card>
       <Card variant="panel">
         <CardHeader title="Logo and colour" />
-        <p className="tu-muted">Used on client pages, PDFs and emails.</p>
+        <p className="tu-muted">Your logo leads every client page, PDF and email.</p>
         <div className="tu-logo">
-          <span className="tu-logo__mark" role="img" aria-label="Current logo">C</span>
+          <span className="tu-logo__mark" role="img" aria-label="Current logo" style={tint ? { background: tint, color: textOnAgencyColor(tint) } : undefined}>C</span>
           <div className="tu-stack">
             <div className="tu-actions"><Button onClick={() => toast.success('Pick a PNG or SVG')}>Upload new logo</Button><Button variant="quiet">Remove</Button></div>
             <span className="tu-muted">PNG or SVG, square, at least 256 px, under 2 MB</span>
           </div>
         </div>
         <div className="tu-grid2">
-          <Field label="Brand colour" success="Readable with white text"><Input value={color} onChange={(e) => setColor(e.target.value)} /></Field>
-          <div className="tu-preview" aria-label="Preview: client portal header"><span className="tu-preview__brand"><b>C</b>Coconut Studio</span><span className="tu-preview__btn" style={{ background: color }}>Pay invoice</span></div>
+          <Field
+            label="Colour for your documents and initials"
+            hint={tint ? undefined : 'Use a hex code like #1E3A5F'}
+            success={tint ? `Shows on invoice, quote and contract headers, emails, and your initials tile. Letter in ${textOnAgencyColor(tint) === '#FFFFFF' ? 'white' : 'ink'} (${contrastRatio(tint, textOnAgencyColor(tint)).toFixed(1)}:1).` : undefined}
+          >
+            <Input value={color} onChange={(e) => setColor(e.target.value)} />
+          </Field>
+          <div className="tu-preview" aria-label="Preview: invoice header">
+            <DocumentHeader brand={{ name: 'Coconut Studio', color: tint }} title="Invoice" number="INV-0142" meta="Issued 1 Dec 2026 · due 15 Dec 2026" />
+          </div>
         </div>
+        <p className="tu-muted">Buttons, links, statuses and charts stay in Coconut OS colours so every client page reads well. </p>
       </Card>
       <Card variant="panel">
         <CardHeader title="Address" />
@@ -995,7 +1006,7 @@ function InviteDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o:
   const teamOpts = manager ? ['Design'] : ['Development', 'Design', 'Sales', 'No team'];
   const blank = (): Invite => ({ email: '', role: 'Member', team: manager ? 'Design' : 'Development' });
   const [rows, setRows] = useState<Invite[]>(() => [blank(), blank()]);
-  const [note, setNote] = useState('Welcome to Coconut Studio! Usman and Bilal will walk you through your first week on Monday.');
+  const [note, setNote] = useState('Welcome to Coconut Studio. Usman and Bilal will walk you through your first week on Monday.');
   const [addSeats, setAddSeats] = useState(false);
   const valid = rows.filter((r) => /.+@.+\..+/.test(r.email.trim()));
   const n = valid.length;

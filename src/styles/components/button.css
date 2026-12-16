@@ -40,19 +40,19 @@
 .cos-btn--ghost:hover { background: var(--cos-color-bg-hover); color: var(--cos-color-accent-hover); }
 .cos-btn--quiet { background: transparent; color: var(--cos-color-text-muted); }
 .cos-btn--quiet:hover { background: var(--cos-color-bg-hover); color: var(--cos-color-text); }
-.cos-btn--danger { background: var(--cos-color-danger); color: #fff; }
+.cos-btn--danger { background: var(--cos-color-danger); color: var(--cos-color-text-inverse); }
 .cos-btn--danger:hover { background: var(--cos-color-danger-hover); }
 .cos-btn--danger-ghost { background: transparent; color: var(--cos-color-danger); padding-inline: 12px; }
 .cos-btn--danger-ghost:hover { background: var(--cos-color-danger-soft); }
-.cos-btn--danger-outline { background: #fff; color: var(--cos-color-danger); border-color: var(--cos-color-danger); }
+.cos-btn--danger-outline { background: var(--cos-color-bg-surface); color: var(--cos-color-danger); border-color: var(--cos-color-danger); }
 .cos-btn--danger-outline:hover { background: var(--cos-color-danger-soft); }
-.cos-btn--brand-outline { background: #fff; color: var(--cos-color-accent); border-color: var(--cos-color-accent); }
+.cos-btn--brand-outline { background: var(--cos-color-bg-surface); color: var(--cos-color-accent); border-color: var(--cos-color-accent); }
 .cos-btn--brand-outline:hover { background: var(--cos-color-accent-soft); }
 .cos-btn--soft { background: var(--cos-color-accent-soft); color: var(--cos-color-accent); }
-.cos-btn--soft:hover { background: var(--cos-palette-palm200); }
-.cos-btn--dashed { background: #fff; color: var(--cos-color-text); border: 1px dashed var(--cos-color-border-strong); }
+.cos-btn--soft:hover { background: var(--cos-palette-grey200); }
+.cos-btn--dashed { background: var(--cos-color-bg-surface); color: var(--cos-color-text); border: 1px dashed var(--cos-color-border-strong); }
 .cos-btn--dashed:hover { border-color: var(--cos-color-border-hover); }
-.cos-btn--ai-solid { background: var(--cos-color-ai); color: #fff; }
+.cos-btn--ai-solid { background: var(--cos-color-ai); color: var(--cos-color-ai-text); }
 .cos-btn--ai-solid:hover { background: var(--cos-color-ai-hover); }
 .cos-btn--ai { background: var(--cos-color-ai-soft); color: var(--cos-color-ai); border-color: var(--cos-color-ai-border); }
 .cos-btn--ai:hover { border-color: var(--cos-color-ai); }

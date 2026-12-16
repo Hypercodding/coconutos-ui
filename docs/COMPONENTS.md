@@ -160,16 +160,31 @@ Column `kind`: `number` (right, tabular), `id` (600 weight), `muted`, `date`. `e
 
 ```tsx
 <AppShell
-  sidebar={<Sidebar groups={navForRole(role, (k) => `/${k}`, counts)} active="invoices" header={<WorkspaceSwitcher name="Coconut Studio" subline="Pro trial · 9 days left" />} linkAs={Link} />}
-  topbar={<TopBar onSearch={openPalette} onAskAI={openAI} actions={<NotificationButton unread={4} />} account={<AccountButton initials="AK" who="Ayesha Khan, Owner" />} />}
+  defaultCollapsed={cookieSaysCollapsed}
+  onCollapsedChange={(c) => saveCookie(c)}
+  sidebar={
+    <Sidebar
+      groups={navForRole(role, (k) => `/${k}`, counts, NAV_ICONS)}
+      soon={[{ key: 'invoices', label: 'Invoices' }]}
+      active="deals"
+      header={<WorkspaceSwitcher name="Coconut Studio" subline="Pro trial · 9 days left" />}
+      footer={<SidebarAccount initials="AK" name="Ayesha Khan" detail="Owner" />}
+      linkAs={Link}
+    />
+  }
+  topbar={<TopBar onSearch={openPalette} onAskAI={openAI} actions={<NotificationButton unread={4} />} />}
   banner={<Banner tone="warning" label="Reminders paused">WhatsApp is disconnected.</Banner>}
 >
-  <PageHeader title="Invoices" description="All clients" actions={<Button variant="primary">New invoice</Button>} />
+  <PageHeader title="Deals" actions={<Button variant="primary">New deal</Button>} />
   …
 </AppShell>
 ```
 
 - **`navForRole(role, href, counts?, icons?)`** builds the menu from the design's role table: what each role sees and the scope note ("own", "view", "team", "assigned", "finance"…). `NAV_STRUCTURE` and `ROLE_ACCESS` are exported if you need them elsewhere (e.g. route guards). The side menu only hides things; **always check permissions on the server too**.
+- **Icon rail.** On 1024 px and wider the side menu folds to a 64 px rail with the Collapse button or ⌘\ (Ctrl+\ on Windows). Labels become tooltips and counts become a dot. `defaultCollapsed` and `onCollapsedChange` let you remember the choice per person (a cookie works with server rendering). `useAppShell().collapsed` reads it.
+- **Coming soon.** Pass modules that aren't built yet in `soon`; they sit in one closed group at the bottom of the menu, never mixed with working links.
+- **Section menus.** For a section like Settings, render a second `Sidebar` with `collapsible={false}` and its own `label`, a back link in `header` and a filter in `top`. The body scrolls on its own; header and footer stay put.
+- **`SidebarAccount`** is the account button for the menu's footer. Wrap it in a `<Menu>`.
 - Below 1024 px the side menu becomes a drawer, opened from the top bar. `useAppShell()` opens/closes it from anywhere.
 - A "Skip to content" link is built in.
 

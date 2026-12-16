@@ -72,7 +72,7 @@ export function FactTile({ label, value, className, ...rest }: { label: React.Re
   return (
     <div className={cn('cos-fact', className)} {...rest}>
       <span className="cos-fact__label">{label}</span>
-      <strong className="cos-fact__value cos-num">{value}</strong>
+      <strong className="cos-fact__value cos-num cos-mono">{value}</strong>
     </div>
   );
 }

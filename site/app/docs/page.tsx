@@ -9,7 +9,7 @@ export default function GetStarted() {
       <p className="eyebrow">Get started</p>
       <h1>Set up Coconut UI in a Next.js app</h1>
       <p className="lead">
-        One package with the CoconutOS tokens, formatting rules and React components for the team app and the client portal.
+        One package with the Coconut OS tokens, formatting rules and React components for the team app and the client portal.
         Values come from the product design boards; where the boards disagreed, the choice is written down in{' '}
         <Link href="/docs/guides/decisions">Design decisions</Link>.
       </p>
@@ -40,20 +40,20 @@ export default function GetStarted() {
       <p className="muted">Peer dependencies: <code>react</code> and <code>react-dom</code> 18.3 or 19.</p>
 
       <h2>2. Fonts and CSS</h2>
-      <p>Inter for text, Space Grotesk for headings and numbers. Load them with <code>next/font</code> and point the variables at them.</p>
+      <p>Geist for words, Geist Mono for every computed number (money, hours, percentages). Both are free under the SIL Open Font License. Load them with <code>next/font</code>; the tokens fall back to Inter and JetBrains Mono.</p>
       <CodeBlock
         title="app/layout.tsx"
-        code={`import { Inter, Space_Grotesk } from 'next/font/google';
+        code={`import { Geist, Geist_Mono } from 'next/font/google';
 import '@coconutos/ui/styles.css';
 import './globals.css';
 import { Providers } from './providers';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const grotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-grotesk' });
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist' });
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' });
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={\`\${inter.variable} \${grotesk.variable}\`}>
+    <html lang="en" className={\`\${geist.variable} \${geistMono.variable}\`}>
       <body><Providers>{children}</Providers></body>
     </html>
   );
@@ -63,8 +63,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         lang="css"
         title="app/globals.css"
         code={`:root {
-  --cos-font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --cos-font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --cos-font-sans: var(--font-geist), Inter, ui-sans-serif, system-ui, sans-serif;
+  --cos-font-display: var(--font-geist), Inter, ui-sans-serif, sans-serif;
+  --cos-font-mono: var(--font-geist-mono), 'JetBrains Mono', ui-monospace, monospace;
 }`}
       />
 
@@ -115,8 +116,10 @@ import { formatMoney } from '@coconutos/ui/format'; // server-safe
       <ul>
         <li><strong>Money:</strong> currency code first, grouped, decimals only when there are some: <code>PKR 240,000</code>, <code>AED 12,600.50</code>, <code>−PKR 40,000</code>.</li>
         <li><strong>Dates:</strong> <code>15 Dec 2026</code>; times are 24-hour, <code>16:12</code>.</li>
-        <li><strong>Colour:</strong> green is money in and progress; violet only ever means AI wrote it; red is wrong or overdue; amber is waiting.</li>
-        <li><strong>Primary button</strong> is near-black <code>#121A16</code>, one per area.</li>
+        <li><strong>Colour:</strong> paper and ink do the work. Chartreuse only means live, selected or the one primary action, and is never text. Violet only ever means AI wrote it. Red is overdue, amber is at risk, blue is info, and they appear only inside data.</li>
+        <li><strong>Primary button</strong> is chartreuse <code>#C8F04A</code> with ink text, one per screen. Everything else is outline or ghost.</li>
+        <li><strong>Numbers</strong> are computed, never typed in, and say where they come from: <code>62% done, from 14 tasks</code>. They are set in Geist Mono.</li>
+        <li><strong>Client pages</strong> lead with the agency&apos;s logo and end with a quiet &ldquo;Powered by Coconut OS&rdquo; footer, which <code>PortalShell</code> and <code>PublicPage</code> add for you.</li>
         <li><strong>Sizes:</strong> controls 40 px on desktop, 48 px on phones; table rows 48 px; side menu 240 px; content max 1280 px.</li>
         <li><strong>Permissions:</strong> hide actions people can&apos;t take, and say who can: &ldquo;Ask Dr. Sana (Client Admin) to approve&rdquo;.</li>
         <li><strong>Accessibility:</strong> every control has a label, focus is always visible, dialogs trap focus, danger confirmations focus Cancel first.</li>

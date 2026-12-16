@@ -115,7 +115,7 @@ export function KpiTile(props: KpiTileProps) {
       {segments && (
         <span className="cos-kpi__segments" role="img" aria-label={segments.map((s) => `${s.value} ${s.label ?? ''}`.trim()).join(', ')}>
           {segments.map((s, i) => (
-            <span key={i} style={{ flexGrow: s.value, background: s.dim ? 'var(--cos-palette-ink200)' : s.color ?? toneColor[s.tone ?? 'good'] }} />
+            <span key={i} style={{ flexGrow: s.value, background: s.dim ? 'var(--cos-palette-grey200)' : s.color ?? toneColor[s.tone ?? 'good'] }} />
           ))}
         </span>
       )}

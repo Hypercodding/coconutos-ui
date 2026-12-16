@@ -139,7 +139,7 @@ export interface TapToSignProps extends React.ButtonHTMLAttributes<HTMLButtonEle
   signature?: React.ReactNode;
 }
 
-/** 64 px dashed palm field in the contract that opens the SignaturePad. */
+/** 64 px dashed field in the contract that opens the SignaturePad. */
 export const TapToSign = React.forwardRef<HTMLButtonElement, TapToSignProps>(function TapToSign({ signature, className, children = 'Tap to sign', ...rest }, ref) {
   return (
     <button ref={ref} type="button" className={cn('cos-p-taptosign', signature != null && 'cos-p-taptosign--signed', className)} {...rest}>
@@ -166,7 +166,7 @@ export interface SignaturePadProps {
 
 /**
  * Type / Draw / Upload signature. Typed signatures preview in a script font at 32 px.
- * Drawing uses pointer events (finger, pen, mouse), stroke #14201B 2.5 px.
+ * Drawing uses pointer events (finger, pen, mouse), stroke #0B0B0A 2.5 px.
  */
 export function SignaturePad({ defaultName = '', modes = ['type', 'draw', 'upload'], onChange, className }: SignaturePadProps) {
   const [mode, setMode] = React.useState<SignatureMode>(modes[0] ?? 'type');
@@ -199,7 +199,7 @@ export function SignaturePad({ defaultName = '', modes = ['type', 'draw', 'uploa
       ctx.lineWidth = 2.5;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.strokeStyle = '#14201B';
+      ctx.strokeStyle = '#0B0B0A';
     }
     setHasInk(false);
   }, [mode]);
@@ -322,7 +322,7 @@ export interface RadioCardGroupProps<V extends string> {
   className?: string;
 }
 
-/** Phone radio cards (48 px min, selected = 2 px palm border). Decline reasons, payment method. */
+/** Phone radio cards (48 px min, selected = 2 px ink border). Decline reasons, payment method. */
 export function RadioCardGroup<V extends string>({ legend, hideLegend, name, options, value, onChange, className }: RadioCardGroupProps<V>) {
   const auto = React.useId();
   return (

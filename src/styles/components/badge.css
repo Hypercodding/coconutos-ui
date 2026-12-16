@@ -36,6 +36,6 @@
   background: transparent; color: inherit; cursor: pointer;
 }
 .cos-chip--tag .cos-chip__remove { width: 20px; height: 20px; color: var(--cos-color-text-secondary); }
-.cos-chip__remove:hover { background: rgba(20, 32, 27, 0.08); }
+.cos-chip__remove:hover { background: rgba(11, 11, 10, 0.08); }
 .cos-chip__remove:focus-visible { outline: 2px solid var(--cos-color-border-focus); outline-offset: 1px; }
 .cos-chip__remove svg { width: 12px; height: 12px; stroke-width: 2.5; }

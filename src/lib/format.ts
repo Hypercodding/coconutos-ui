@@ -1,5 +1,5 @@
 /**
- * Formatting rules used on every CoconutOS screen.
+ * Formatting rules used on every Coconut OS screen.
  *
  *   Money      currency code first, grouped, no decimals unless the amount has them: "PKR 240,000", "AED 12,600.50"
  *   Dates      day month year, short month: "15 Dec 2026"; same year can drop it: "15 Dec"

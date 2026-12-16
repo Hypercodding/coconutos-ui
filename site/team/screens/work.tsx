@@ -105,7 +105,7 @@ function ActButton({ a, item, onDone, first }: { a: Act; item: Item; onDone: (id
   return <Button size="sm" variant={variant} onClick={run}>{a.label}</Button>;
 }
 
-function ItemCard({ it, onDone }: { it: Item; onDone: (id: string, msg: string) => void }) {
+function ItemCard({ it, onDone, lead }: { it: Item; onDone: (id: string, msg: string) => void; lead?: boolean }) {
   return (
     <li className={it.readOnly ? 'tw-item tw-item--ro' : 'tw-item'}>
       <div className="tw-item__chips">
@@ -125,7 +125,7 @@ function ItemCard({ it, onDone }: { it: Item; onDone: (id: string, msg: string) 
       )}
       {it.note && <div className="tw-waiting">{it.note}</div>}
       <div className="tw-item__actions">
-        {it.primary && <ActButton a={it.primary} item={it} onDone={onDone} first />}
+        {it.primary && <ActButton a={it.primary} item={it} onDone={onDone} first={lead} />}
         {it.second && <ActButton a={it.second} item={it} onDone={onDone} />}
         {it.third && <ActButton a={it.third} item={it} onDone={onDone} />}
         {!it.readOnly && !it.noSnooze && <Button size="sm" variant="ghost" onClick={() => onDone(it.id, `Snoozed until tomorrow 09:00: ${it.title}`)}>Snooze</Button>}
@@ -164,7 +164,7 @@ function TodoList({ title = 'To do today', items, filters, catOf, baseDone, tota
       </div>
       {sub}
       {shown.length ? (
-        <ul className="tw-items">{shown.map((it) => <ItemCard key={it.id} it={it} onDone={finish} />)}</ul>
+        <ul className="tw-items">{shown.map((it, i) => <ItemCard key={it.id} it={it} onDone={finish} lead={i === 0} />)}</ul>
       ) : (
         <p className="tw-empty">Nothing left here. Good work.</p>
       )}
@@ -260,7 +260,7 @@ function TodayOwner({ admin }: { admin?: boolean }) {
 function TodayAdmin() {
   const items: Item[] = [
     { id: 'wa', kind: 'Integration warning', chips: [{ label: 'Needs action', tone: 'warning' }], title: 'WhatsApp quality rating dropped to Medium', detail: 'Meta says too many messages went unanswered in the last 7 days. At Low, Meta limits how many people you can message. 14 chats wait over 24 h, most in Sales.', primary: { label: 'Open Integrations', href: '/settings' }, second: { label: 'Remind Sales leads', done: 'Reminder sent to Bilal Ahmed and Ali Hassan' } },
-    { id: 'meta', kind: 'Integration warning', chips: [{ label: 'Needs action', tone: 'warning' }], title: 'Meta Lead Ads: 2 forms stopped sending leads on 29 Nov', detail: '"Clinic websites" and "Catering apps" forms · token still valid · field mapping error. CoconutOS Support asked for read-only access to help.', primary: { label: 'Fix mapping', href: '/settings' }, second: { label: 'Review support request', href: '/approvals' } },
+    { id: 'meta', kind: 'Integration warning', chips: [{ label: 'Needs action', tone: 'warning' }], title: 'Meta Lead Ads: 2 forms stopped sending leads on 29 Nov', detail: '"Clinic websites" and "Catering apps" forms · token still valid · field mapping error. Coconut OS Support asked for read-only access to help.', primary: { label: 'Fix mapping', href: '/settings' }, second: { label: 'Review support request', href: '/approvals' } },
     { id: 'auto', kind: 'Failed automation run', chips: [{ label: 'Stopped', tone: 'danger' }], title: 'Hand-over for the Crescent Clinics retainer stopped at "Add a tax rate"', detail: 'Run at 08:06 · steps 1–3 done (project, portal access, folder) · invoice draft step needs a 16% rate for this service', primary: { label: 'Fix and retry', done: 'Tax rate added · run finished' }, second: { label: 'See run', onClick: () => undefined }, noSnooze: true },
     { id: '2fa', kind: 'Approval', chips: [{ label: 'Locked out', tone: 'danger' }], title: 'Usman Tariq asked for a two-step sign-in reset', detail: 'Lost his phone · last sign-in 30 Nov 18:40, Lahore · call his saved number before you approve', primary: { label: 'Review', href: '/approvals' } },
     { id: 'invites', kind: 'Pending invites', chips: [{ label: '3 days', tone: 'neutral' }], title: '2 invites are not accepted yet', detail: 'Fatima Noor (Member, Production) and Ali Hassan (Sales) · sent 28 Nov · the system reminded them once', primary: { label: 'Resend both', done: 'Invites sent again to Fatima Noor and Ali Hassan' }, second: { label: 'Copy links', onClick: () => undefined }, noSnooze: true },
@@ -542,7 +542,7 @@ function TodayFinance() {
               ) : <p className="tw-empty">No drafts waiting.</p>}
             </Side>
             <Side title="Overdue · 3 · PKR 610,000" action={<a className="tw-link" href="#/receivables">Open receivables</a>}>
-              <ul className="tw-items">{openOverdue.map((o) => <ItemCard key={o.id} it={o} onDone={finish} />)}</ul>
+              <ul className="tw-items">{openOverdue.map((o, i) => <ItemCard key={o.id} it={o} onDone={finish} lead={i === 0} />)}</ul>
             </Side>
             <Side title={`Expense claims to approve · ${expense === 'open' ? 1 : 0}`}>
               {expense === 'open' ? (
@@ -1139,24 +1139,24 @@ const REQS: Req[] = [
     link: ['Open quote Q-0091', '/quotes'], primary: 'Approve 18%', reject: 'Reject', alt: 'Approve 15% instead', altNote: 'At 15%: AED 6,300 off, client pays AED 35,700 before tax. Bilal is told the new figure.',
     reasons: ['Offer 15% instead', 'Below our margin floor', 'Need more detail'], reasonText: 'We can go to 15%. Offer Layla one extra social post template instead of the extra 3%.',
     askText: 'Can we keep 15% and add 2 extra Instagram templates instead? Ask Layla before Thursday.', history: [['30 Nov 16:40', 'Bilal asked for 18% on Q-0091'], ['1 Dec 09:00', 'Reminder: shown on your Today']] },
-  { id: 'r2', group: 'me', for: ['owner'], kind: 'Contract countersignature', init: 'C', who: 'CoconutOS, after the client signed', firstName: 'Sara', when: '1 Dec 2026, 08:05', chip: { label: 'Client signed 2 h ago', tone: 'info' }, amount: 'PKR 180,000 / month',
+  { id: 'r2', group: 'me', for: ['owner'], kind: 'Contract countersignature', init: 'C', who: 'Coconut OS, after the client signed', firstName: 'Sara', when: '1 Dec 2026, 08:05', chip: { label: 'Client signed 2 h ago', tone: 'info' }, amount: 'PKR 180,000 / month',
     title: 'Countersign the Crescent Clinics social media retainer', sub: '12 months · signed by Dr. Sana Mir', approvers: 'Signer: Ayesha Khan (Owner, default signer)', why: ['Client signed 2 h ago', 'the retainer starts when you countersign'],
     facts: [['Monthly fee', 'PKR 180,000'], ['Term', '12 months from 1 Jan 2027'], ['Contract value', 'PKR 2,160,000', 'key'], ['Signed by client', 'Dr. Sana Mir, 1 Dec 08:05', undefined, 'Signed'], ['Locked clauses', 'Unchanged from template', undefined, 'No edits'], ['First invoice', 'Draft on 1 Jan 2027']],
     noteBy: 'Sara Javed (deal owner) wrote', note: 'Dr. Sana signed on her phone this morning. No changes to the template. Kickoff call is at 11:00 today.',
     link: ['Read the signed contract', '/contracts'], primary: 'Review and countersign', primaryHref: '/contracts', reject: 'Decline to sign', reasons: ['Terms need a change', 'Wrong signer on our side', 'Other'], askText: 'Did Dr. Sana agree to the 30-day notice clause on the call?',
     history: [['28 Nov 14:10', 'Sara sent the contract to Dr. Sana Mir'], ['1 Dec 08:05', 'Dr. Sana Mir signed']] },
-  { id: 'r3', group: 'me', for: ['owner', 'admin'], kind: 'CoconutOS support access', init: 'CS', who: 'CoconutOS Support (staff)', firstName: 'CoconutOS Support', when: '1 Dec 2026, 09:30', chip: { label: 'Answer within 24 h', tone: 'warning' }, amount: 'Read-only · 24 h',
-    title: 'Let CoconutOS Support look at your Meta Lead Ads connection', sub: 'Integrations and Automations', approvers: 'Approvers: Ayesha Khan (Owner) or Omar Farooq (Admin)', why: ['CoconutOS can’t see anything until you allow it', 'expires in 24 h'],
+  { id: 'r3', group: 'me', for: ['owner', 'admin'], kind: 'Coconut OS support access', init: 'CS', who: 'Coconut OS Support (staff)', firstName: 'Coconut OS Support', when: '1 Dec 2026, 09:30', chip: { label: 'Answer within 24 h', tone: 'warning' }, amount: 'Read-only · 24 h',
+    title: 'Let Coconut OS Support look at your Meta Lead Ads connection', sub: 'Integrations and Automations', approvers: 'Approvers: Ayesha Khan (Owner) or Omar Farooq (Admin)', why: ['Coconut OS can’t see anything until you allow it', 'expires in 24 h'],
     facts: [['Scope', 'Integrations, Automations (read-only)'], ['Duration', '24 hours, then ends by itself', 'warn'], ['Can see', 'Settings and error logs'], ['Cannot see', 'Messages, files, money figures', undefined, 'Stays private'], ['Ticket', 'CS-20871'], ['Logged in', 'Staff audit log']],
-    noteBy: 'CoconutOS Support wrote', note: 'Two Meta Lead Ads forms stopped sending leads on 29 Nov. We need to read the connection settings and error log to fix the field mapping.',
-    link: ['See the support access log', '/settings'], primary: 'Allow for 24 hours', reject: 'Decline', reasons: ['Not needed now', 'Too wide a scope', 'Other'], askText: 'Can you fix this with only the Integrations area, not Automations?', history: [['1 Dec 09:30', 'Request sent by CoconutOS Support']] },
+    noteBy: 'Coconut OS Support wrote', note: 'Two Meta Lead Ads forms stopped sending leads on 29 Nov. We need to read the connection settings and error log to fix the field mapping.',
+    link: ['See the support access log', '/settings'], primary: 'Allow for 24 hours', reject: 'Decline', reasons: ['Not needed now', 'Too wide a scope', 'Other'], askText: 'Can you fix this with only the Integrations area, not Automations?', history: [['1 Dec 09:30', 'Request sent by Coconut OS Support']] },
   { id: 'r4', group: 'me', for: ['owner', 'finance'], kind: 'Expense claim', init: 'HA', who: 'Hamza Ali (Member)', firstName: 'Hamza', when: '30 Nov 2026, 12:15', chip: { label: 'Waiting 1 day', tone: 'warning' }, amount: 'PKR 18,500',
     title: 'Stock photos for the Crescent Clinics website', sub: 'Receipt attached · billable to client', approvers: 'Approvers: Nadia Iqbal (Finance) or Ayesha Khan (Owner)', why: ['Billable to Crescent Clinics website', 'receipt attached'],
     facts: [['Amount', 'PKR 18,500', 'key'], ['Category', 'Software and assets'], ['Project', 'Crescent Clinics website'], ['Billable', 'Yes, add to next invoice', undefined, 'Billable'], ['Receipt', 'shutterstock-receipt.pdf', undefined, 'Attached'], ['Paid with', 'Own card, repay in salary']],
     noteBy: 'Hamza wrote', note: '12 photos of clinic interiors for the homepage and Services pages. Dr. Sana picked them from the shortlist.',
     link: ['Open expense', '/expenses'], primary: 'Approve', reject: 'Reject', reasons: ['Receipt unclear', 'Not billable', 'Other'], askText: 'Is the licence for web and social use?', history: [['30 Nov 12:15', 'Hamza submitted the claim']],
     onApprove: ['expense.photos', 'approved'], onReject: ['expense.photos', 'rejected'] },
-  { id: 'r9', group: 'me', for: ['owner', 'admin', 'manager'], kind: 'Client welcome message', init: 'C', who: 'CoconutOS, at hand-over', firstName: 'Sara', when: '1 Dec 2026, 08:10', chip: { label: 'Client waiting', tone: 'info' }, amount: 'WhatsApp + email',
+  { id: 'r9', group: 'me', for: ['owner', 'admin', 'manager'], kind: 'Client welcome message', init: 'C', who: 'Coconut OS, at hand-over', firstName: 'Sara', when: '1 Dec 2026, 08:10', chip: { label: 'Client waiting', tone: 'info' }, amount: 'WhatsApp + email',
     title: 'Approve the welcome message to Crescent Clinics', sub: 'Social media retainer · project manager Sara Javed is away today', approvers: 'Approvers: the project manager (Sara Javed), Ayesha Khan (Owner) or Omar Farooq (Admin)', why: ['Sent to the client only after someone approves', 'until the workspace sets welcome messages to automatic'],
     facts: [['To', 'Dr. Sana Mir, Ali Raza'], ['Channel', 'WhatsApp and email'], ['Includes', 'PM name, portal link, kickoff booking link'], ['Written by', 'AI from the "Retainer welcome" template', undefined, 'AI draft']],
     noteBy: 'Draft message', note: 'Assalam o Alaikum Dr. Sana, welcome to Coconut Studio. Sara Javed will run your social media retainer. Your portal is ready, and you can book the kickoff call here.',
@@ -1193,7 +1193,7 @@ const REQS: Req[] = [
     noteBy: 'Kohsar Realty wrote', note: 'Paid INV-0146 less 10% withholding tax. Certificate attached.',
     link: ['Open the invoice', '/invoices'], primary: 'Confirm received', reject: 'Not received', reasons: ['Not in our bank yet', 'Amount does not match', 'Other'], askText: 'Can you send the CPR number for the tax deducted?', history: [['1 Dec 09:58', 'Kohsar Realty sent the transfer']],
     onApprove: ['pay.kohsar', 'confirmed'], onReject: ['pay.kohsar', 'not-received'] },
-  { id: 'r6', group: 'fin', for: ['owner', 'admin', 'finance'], kind: 'Invoice draft before sending', init: 'C', who: 'CoconutOS, milestone done', firstName: 'Sara', when: '1 Dec 2026, 07:00', chip: { label: 'Tax rate missing', tone: 'danger' }, amount: 'PKR 283,080',
+  { id: 'r6', group: 'fin', for: ['owner', 'admin', 'finance'], kind: 'Invoice draft before sending', init: 'C', who: 'Coconut OS, milestone done', firstName: 'Sara', when: '1 Dec 2026, 07:00', chip: { label: 'Tax rate missing', tone: 'danger' }, amount: 'PKR 283,080',
     title: 'Draft invoice for Al Noor Dental, milestone 3', sub: 'Milestone 3, time and expenses · number given when sent', approvers: 'Usually Nadia Iqbal (Finance) · you can also approve as Owner', why: ['One line has no tax rate', 'Al Noor Dental already owes PKR 240,000 on INV-0142'],
     facts: [['Total', 'PKR 283,080', 'key'], ['Includes', 'Milestone 3, time and expenses'], ['Check first', 'Tax rate missing on one line', 'warn'], ['Due', '16 Dec 2026, 15 days after sending'], ['Client already owes', 'PKR 240,000 (INV-0142, 7 days late)', 'danger'], ['Send by', 'WhatsApp and email']],
     noteBy: 'Sara Javed (project manager) wrote', note: 'Dr. Imran approved the testing build on 30 Nov. Milestone 3 is done.',
@@ -1487,7 +1487,7 @@ const EVENTS: Ev[] = [
   { id: 'alnoor', d: 3, s: 10.5, dur: 1, k: 'client', t: 'Al Noor Dental: phase 2 terms', sub: 'Dr. Imran Shah · Google Meet', place: 'Google Meet · meet.google.com/hbt-zqne-vfo', who: ['Dr. Imran Shah · Al Noor Dental, Lahore', 'Ayesha Khan', 'Bilal Ahmed'], link: ['Deal', 'Mobile app phase 2 · PKR 3,100,000', '/deals'] },
   { id: 'investor', d: 3, s: 15, dur: 1, k: 'internal', t: 'Investor update', sub: 'Zain Malik · Office', place: 'Office 4, Blue Area · Islamabad · meeting room', who: ['Zain Malik · Investor', 'Ayesha Khan', 'Omar Farooq'], link: ['Report', 'November numbers · Revenue PKR 4.82M of 6.0M', '/dashboard'] },
   { id: 'desert', d: 4, s: 11, dur: 0.5, k: 'client', t: 'Desert Rose: brand refresh', sub: '10:00 in Dubai · Google Meet', place: 'Google Meet · meet.google.com/rsk-pmwa-jto', who: ['Layla Haddad · Desert Rose Interiors, Dubai', 'Ayesha Khan', 'Bilal Ahmed'], link: ['Deal', 'Brand refresh · AED 42,000 · 18% discount asked', '/deals'] },
-  { id: 'jumuah', d: 4, s: 12.75, dur: 1.75, k: 'busy', t: 'Busy', sub: 'From Google Calendar', note: 'From your Google Calendar · repeats weekly. Details stay private; CoconutOS only sees that you are busy.' },
+  { id: 'jumuah', d: 4, s: 12.75, dur: 1.75, k: 'busy', t: 'Busy', sub: 'From Google Calendar', note: 'From your Google Calendar · repeats weekly. Details stay private; Coconut OS only sees that you are busy.' },
 ];
 const ALLDAY: Record<number, Array<[string, string, string]>> = {
   1: [['task', 'Approve Desert Rose discount', '/approvals/discount'], ['rem', 'INV-0142 +7 sent', '/invoices']],

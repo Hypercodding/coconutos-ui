@@ -1,9 +1,11 @@
 import * as React from 'react';
 import { ChevronLeft, Search, Sparkles } from 'lucide-react';
 import { cn } from '../lib/cn';
+import { PoweredByCoconut } from '../brand/Brand';
 
 /**
- * Client portal layout. The portal shows the AGENCY's brand (the workspace), never CoconutOS.
+ * Client portal layout. The portal leads with the AGENCY's brand (the workspace). Coconut OS signs only
+ * in a quiet "Powered by Coconut OS" footer at the bottom of every client page (decided 2 Dec 2026).
  *
  * Phone (< 768 px): white header, page content, 4-tab bar at the bottom.
  * Desktop (≥ 768 px): 72 px header with inline nav, search, Ask and account; content up to 1280 px, centred.
@@ -16,6 +18,35 @@ export interface PortalBrand {
   initial?: string;
   /** Optional logo image. Replaces the letter tile. */
   logoSrc?: string;
+  /**
+   * The agency's colour, as #RRGGBB. It shows in two places only: behind the letter tile (when there is no logo)
+   * and as the band on DocumentHeader (invoices, quotes, contracts, receipts). Buttons, links, selected states,
+   * status, progress, charts and AI keep Coconut OS colours so every portal stays readable.
+   */
+  color?: string;
+}
+
+const HEX = /^#[0-9a-f]{6}$/i;
+
+/** The agency colour if it is a valid #RRGGBB, else undefined. */
+export function agencyColor(color?: string): string | undefined {
+  return color && HEX.test(color) ? color.toUpperCase() : undefined;
+}
+
+function luminance(hex: string): number {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!;
+}
+
+/** Contrast ratio between two #RRGGBB colours. */
+export function contrastRatio(a: string, b: string): number {
+  const [x, y] = [luminance(a), luminance(b)].sort((m, n) => n - m) as [number, number];
+  return (x + 0.05) / (y + 0.05);
+}
+
+/** Ink or white, whichever reads better on the agency colour. */
+export function textOnAgencyColor(color: string): '#0B0B0A' | '#FFFFFF' {
+  return contrastRatio(color, '#0B0B0A') >= contrastRatio(color, '#FFFFFF') ? '#0B0B0A' : '#FFFFFF';
 }
 
 export interface PortalUser {
@@ -46,10 +77,42 @@ export function portalNav(href: (key: string) => string): PortalNavItem[] {
 
 export function BrandMark({ brand, size = 32 }: { brand: PortalBrand; size?: 32 | 34 }) {
   if (brand.logoSrc) return <img className="cos-p-logo" src={brand.logoSrc} alt="" width={size} height={size} style={{ borderRadius: size === 34 ? 10 : 9 }} />;
+  const tint = agencyColor(brand.color);
   return (
-    <span className={cn('cos-p-logo', size === 34 && 'cos-p-logo--lg')} aria-hidden="true">
+    <span className={cn('cos-p-logo', size === 34 && 'cos-p-logo--lg')} aria-hidden="true" style={tint ? { background: tint, color: textOnAgencyColor(tint) } : undefined}>
       {brand.initial ?? brand.name.charAt(0).toUpperCase()}
     </span>
+  );
+}
+
+export interface DocumentHeaderProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
+  brand: PortalBrand;
+  /** "Invoice", "Quote", "Contract", "Receipt" */
+  title: React.ReactNode;
+  /** "INV-0142" */
+  number?: string;
+  /** "Issued 1 Dec 2026 · due 15 Dec 2026" */
+  meta?: React.ReactNode;
+}
+
+/** Header of a document the agency sends (invoice, quote, contract, receipt). The band carries the agency colour; ink when none is set. */
+export function DocumentHeader({ brand, title, number, meta, className, ...rest }: DocumentHeaderProps) {
+  const tint = agencyColor(brand.color);
+  return (
+    <header className={cn('cos-p-doc', className)} {...rest}>
+      <span className="cos-p-doc__band" aria-hidden="true" style={tint ? { background: tint } : undefined} />
+      <div className="cos-p-doc__row">
+        <span className="cos-p-doc__brand">
+          <BrandMark brand={brand} />
+          <strong>{brand.name}</strong>
+        </span>
+        <span className="cos-p-doc__title">
+          <strong>{title}</strong>
+          {number && <span className="cos-mono">{number}</span>}
+        </span>
+      </div>
+      {meta && <p className="cos-p-meta">{meta}</p>}
+    </header>
   );
 }
 
@@ -76,10 +139,12 @@ export interface PortalShellProps extends React.HTMLAttributes<HTMLDivElement> {
   phoneHeader?: React.ReactNode;
   /** Sticky bar at the bottom of the phone screen (replaces the tab bar). */
   actionBar?: React.ReactNode;
+  /** The "Powered by Coconut OS" footer. On by default; pass false only for embedded previews. */
+  poweredBy?: boolean;
   children: React.ReactNode;
 }
 
-export function PortalShell({ brand, clientName, user, nav = [], active, accountHref = '#', onSearch, askHref, onAsk, linkAs: Link = 'a', hideTabBar, phoneHeader, actionBar, children, className, ...rest }: PortalShellProps) {
+export function PortalShell({ brand, clientName, user, nav = [], active, accountHref = '#', onSearch, askHref, onAsk, linkAs: Link = 'a', hideTabBar, phoneHeader, actionBar, poweredBy = true, children, className, ...rest }: PortalShellProps) {
   return (
     <div className={cn('cos-p-shell', className)} {...rest}>
       <a href="#cos-p-main" className="cos-skip-link">
@@ -89,6 +154,7 @@ export function PortalShell({ brand, clientName, user, nav = [], active, account
       <PortalDesktopNav className="cos-p-shell__desktop-header" brand={brand} clientName={clientName} user={user} nav={nav} active={active} accountHref={accountHref} onSearch={onSearch} askHref={askHref} onAsk={onAsk} linkAs={Link} />
       <main id="cos-p-main" className="cos-p-shell__main" tabIndex={-1}>
         {children}
+        {poweredBy && <PoweredByCoconut className="cos-p-shell__powered" />}
       </main>
       {actionBar}
       {!hideTabBar && !actionBar && nav.length > 0 && <PortalTabBar className="cos-p-shell__tabbar" nav={nav} active={active} linkAs={Link} />}
@@ -221,7 +287,7 @@ export interface PortalPageHeaderProps extends Omit<React.HTMLAttributes<HTMLDiv
   description?: React.ReactNode;
 }
 
-/** Page title: 24 px on phone, 28 px on desktop, Space Grotesk. */
+/** Page title: 24 px on phone, 28 px on desktop, Geist. */
 export function PortalPageHeader({ title, aside, back, eyebrow, description, className, ...rest }: PortalPageHeaderProps) {
   return (
     <div className={cn('cos-p-title', className)} {...rest}>
@@ -341,12 +407,14 @@ export function PortalColumns({ main, side, className }: { main: React.ReactNode
 }
 
 /** Centred column for public pages (pay, quote, sign, review): 390 px phone design, max 560 on desktop. */
-export function PublicPage({ header, children, actionBar, footer, className }: { header: React.ReactNode; children: React.ReactNode; actionBar?: React.ReactNode; footer?: React.ReactNode; className?: string }) {
+/** Every public page ends with the quiet "Powered by Coconut OS" footer; pass `poweredBy={false}` only for embedded previews. */
+export function PublicPage({ header, children, actionBar, footer, poweredBy = true, className }: { header: React.ReactNode; children: React.ReactNode; actionBar?: React.ReactNode; footer?: React.ReactNode; poweredBy?: boolean; className?: string }) {
   return (
     <div className={cn('cos-p-public', className)}>
       {header}
       <main className="cos-p-public__main">{children}</main>
       {footer && <footer className="cos-p-public__footer">{footer}</footer>}
+      {poweredBy && <PoweredByCoconut className="cos-p-public__powered" />}
       {actionBar}
     </div>
   );

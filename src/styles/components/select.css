@@ -5,7 +5,7 @@
   width: 100%; height: var(--cos-size-control); padding: 0 12px;
   background: var(--cos-color-bg-surface);
   border: 1px solid var(--cos-color-border-strong);
-  border-radius: var(--cos-radius-control);
+  border-radius: var(--cos-radius-input);
   font: 500 14px/20px var(--cos-font-sans); color: var(--cos-color-text);
   cursor: pointer;
 }

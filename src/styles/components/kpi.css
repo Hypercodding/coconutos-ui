@@ -10,7 +10,7 @@ a.cos-kpi:hover, button.cos-kpi:hover { border-color: var(--cos-color-border-str
 button.cos-kpi { appearance: none; cursor: pointer; font: inherit; width: 100%; }
 .cos-kpi--full { gap: 10px; min-height: 172px; padding: 18px 18px 16px; border-radius: 14px; }
 .cos-kpi--compact { gap: 6px; width: 100%; min-height: 104px; padding: 12px 16px; border-radius: 12px; }
-.cos-kpi--pill { border-color: #F3D9B5; }
+.cos-kpi--pill { border-color: var(--cos-color-warning-border); }
 .cos-kpi--selected { border-color: var(--cos-color-accent); }
 .cos-kpi--compact.cos-kpi--selected { background: var(--cos-color-bg-selected); box-shadow: 0 0 0 1px var(--cos-color-accent); }
 .cos-kpi__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
@@ -21,7 +21,7 @@ button.cos-kpi { appearance: none; cursor: pointer; font: inherit; width: 100%; 
 .cos-kpi__pill { font: 700 11px/1.4 var(--cos-font-sans); padding: 3px 8px; border-radius: 999px; background: var(--cos-color-warning-soft); color: var(--cos-color-warning); white-space: nowrap; }
 .cos-kpi--compact .cos-kpi__pill { padding: 2px 8px; }
 .cos-kpi__value-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
-.cos-kpi__value { font: 600 28px/1.1 var(--cos-font-display); letter-spacing: -0.01em; }
+.cos-kpi__value { font: 500 28px/1.1 var(--cos-font-mono); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .cos-kpi--compact .cos-kpi__value { font-size: 24px; }
 .cos-kpi--sm .cos-kpi__value { font-size: 20px; }
 .cos-kpi__delta { display: inline-flex; align-items: center; gap: 3px; font: 700 12px/1.3 var(--cos-font-sans); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
@@ -43,12 +43,12 @@ button.cos-kpi { appearance: none; cursor: pointer; font: inherit; width: 100%; 
 .cos-kpi__check {
   position: absolute; top: -8px; inset-inline-end: -8px;
   display: inline-flex; align-items: center; justify-content: center;
-  width: 20px; height: 20px; border-radius: 999px; background: var(--cos-color-accent); color: #fff; border: 2px solid var(--cos-color-bg-page);
+  width: 20px; height: 20px; border-radius: 999px; background: var(--cos-color-accent); color: var(--cos-color-text-inverse); border: 2px solid var(--cos-color-bg-page);
 }
 .cos-kpi__check svg { width: 10px; height: 10px; stroke-width: 4; }
 .cos-spark { display: flex; flex-direction: column; gap: 4px; }
 .cos-spark__line--good { stroke: var(--cos-color-success); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .cos-spark__line--bad { stroke: var(--cos-color-warning); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.cos-spark__area--good { fill: rgba(63, 98, 18, 0.1); }
+.cos-spark__area--good { fill: rgba(11, 11, 10, 0.06); }
 .cos-spark__area--bad { fill: rgba(180, 83, 9, 0.1); }
 .cos-spark__axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--cos-color-text-muted); }

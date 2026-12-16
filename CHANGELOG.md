@@ -1,5 +1,16 @@
 # @coconutos/ui
 
+## 0.2.0
+
+Shell v2, from the "Shell v2" page of the design canvas.
+
+- Side menu folds to a 64 px icon rail (Collapse button or ⌘\\), with tooltips, count dots and `defaultCollapsed` / `onCollapsedChange` to remember the choice.
+- Unbuilt modules go in a closed "Coming soon" group (`soon` prop).
+- `SidebarAccount`: the account button now lives at the bottom of the side menu.
+- `NAV_ICONS` for the team app's menu keys.
+- Section menus: `collapsible={false}`, `label` and a `top` slot for a second menu such as Settings.
+- Top bar is 56 px (was 72), page titles are 24 px, the side menu is 248 px (was 240). The side menu's header lines up with the top bar.
+
 ## 0.1.0
 
 First version, built from the CoconutOS product design canvas.

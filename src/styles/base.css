@@ -8,6 +8,8 @@
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
+/* Brand icons: 1.5 px stroke, round joins. Small glyphs set their own weight. */
+:where(.cos-root) svg.lucide { stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 .cos-root *,
 .cos-root *::before,
 .cos-root *::after,
@@ -25,6 +27,8 @@
 }
 .cos-root :where(a) {
   color: var(--cos-color-text-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 .cos-root :where(a:hover) {
   color: var(--cos-color-text-link-hover);
@@ -49,7 +53,7 @@
   color: var(--cos-color-text);
 }
 
-/* Shared focus ring: 2 px palm outline with a 2 px gap. Only for keyboard focus. */
+/* Shared focus ring: 2 px ink outline with a 2 px gap. Only for keyboard focus. */
 .cos-focus-ring:focus-visible,
 .cos-root :where(a, button, [role='button'], [tabindex]):focus-visible {
   outline: 2px solid var(--cos-color-border-focus);
@@ -66,7 +70,12 @@
 .cos-text-small { font: var(--cos-text-small-weight) var(--cos-text-small-size) / var(--cos-text-small-line-height) var(--cos-font-sans); }
 .cos-text-overline { font: var(--cos-text-overline-weight) var(--cos-text-overline-size) / var(--cos-text-overline-line-height) var(--cos-font-sans); letter-spacing: var(--cos-text-overline-tracking); text-transform: uppercase; }
 .cos-muted { color: var(--cos-color-text-muted); }
+/* Tabular figures wherever numbers sit in a column. */
 .cos-num { font-variant-numeric: tabular-nums; }
+/* Geist Mono for every computed number: money, hours, percentages. */
+.cos-mono { font-family: var(--cos-font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.cos-text-mono { font: var(--cos-text-mono-weight) var(--cos-text-mono-size) / var(--cos-text-mono-line-height) var(--cos-font-mono); letter-spacing: var(--cos-text-mono-tracking); font-variant-numeric: tabular-nums; }
+.cos-text-h1 { font: var(--cos-text-h1-weight) var(--cos-text-h1-size) / var(--cos-text-h1-line-height) var(--cos-font-display); letter-spacing: var(--cos-text-h1-tracking); }
 
 .cos-sr-only {
   position: absolute;

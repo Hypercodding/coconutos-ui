@@ -34,7 +34,7 @@
 .cos-tabs__count { font: 600 12px/16px var(--cos-font-sans); padding: 1px 7px; border-radius: 999px; }
 .cos-tabs__count--neutral { background: var(--cos-color-bg-muted); color: var(--cos-color-text-secondary); }
 .cos-tabs__count--danger { background: var(--cos-color-danger-soft); color: var(--cos-color-danger); }
-.cos-tabs__tab--pill[data-state='active'] .cos-tabs__count--neutral { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.cos-tabs__tab--pill[data-state='active'] .cos-tabs__count--neutral { background: color-mix(in srgb, var(--cos-color-text-inverse) 16%, transparent); color: var(--cos-color-text-inverse); }
 
 .cos-tabs__panel:focus-visible { outline: 2px solid var(--cos-color-border-focus); outline-offset: 4px; border-radius: 4px; }
 

@@ -13,7 +13,7 @@ export default function AlertDemo() {
       <Banner tone="warning" label="Reminders paused" actions={<BannerAction primary>Reconnect</BannerAction>}>
         WhatsApp is disconnected. Reconnect it in Settings.
       </Banner>
-      <Banner tone="staff" label="Staff access" onDismiss={() => {}}>You are viewing Coconut Studio as CoconutOS support.</Banner>
+      <Banner tone="staff" label="Staff access" onDismiss={() => {}}>You are viewing Coconut Studio as Coconut OS support.</Banner>
     </div>
   );
 }

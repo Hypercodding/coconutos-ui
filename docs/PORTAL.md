@@ -4,7 +4,7 @@ Import from `@coconutos/ui/portal`. These components build the client portal (`/
 
 ## Ground rules from the design
 
-1. **Agency brand, not CoconutOS.** The header shows the workspace's initial tile (or `logoSrc`) and name. Client pages show no CoconutOS attribution.
+1. **Agency brand, not CoconutOS.** The header shows the workspace's initial tile (or `logoSrc`) and name. Client pages show no Coconut OS attribution.
 2. **Phone first.** Designed at 390 px. At 768 px and up the portal switches to the desktop header and a 1280 px centred column. Public pages stay a single column (max 560 px).
 3. **Phone sizes.** Buttons 48 px (52 px for the hero action), radius 10, 15–16 px text. Inputs 48 px. Tap targets at least 44 px.
 4. **Words.** Use the client wording: "Was due 24 Nov 2026", "Being checked", "Part paid · due 5 Dec", "Your decision", "Waiting for you". Sentence case. Buttons are a verb and an object: "Approve this version", "Send me a new link".
@@ -98,3 +98,12 @@ Magic-link sign-in: identifier field (email or WhatsApp number) → **Send me a 
 ## RTL
 
 Pass `dir="rtl"` and `lang="ur"` to `CoconutProvider` for Urdu. Back chevrons and the card-pay arrow flip; spacing uses logical properties. The design doesn't draw a full RTL portal, so check new screens in Storybook with the **Direction** toolbar switch.
+
+## Agency colour
+
+The portal leads with the agency's logo. Its colour (`brand.color`, `#RRGGBB`) shows in two places only:
+
+- behind the letter tile when there is no logo (`BrandMark`), with ink or white text, whichever reads better
+- the band on `DocumentHeader` (invoices, quotes, contracts, receipts) and the matching band in emails
+
+Buttons, links, selected states, focus rings, status, progress, charts and AI keep Coconut OS colours, so every portal stays readable whatever colour an agency picks. The "Powered by Coconut OS" footer stays grey and ink. A test checks that the colour never reaches a button or link.
